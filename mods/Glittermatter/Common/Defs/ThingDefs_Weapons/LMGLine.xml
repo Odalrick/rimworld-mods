@@ -14,9 +14,11 @@
        Mini-Gatling's are first settings from the starting points in the lore,
        there so that the weapons can be tried in game.
 
-       The cost is the vanilla LMG's with its steel swapped for glittermatter
-       for the Standard pattern, twice that glittermatter for Precision and
-       three times for Master. None has weapon tags or trade tags, so no raider
+       The cost is not the vanilla LMG's, which is cheaper than the assault
+       rifle's. It is the vanilla assault rifle's 60 steel and 7 components
+       plus a tenth, for a bigger, heavier, more complex weapon: 66
+       glittermatter and 8 components for the Standard pattern, with twice
+       that glittermatter for Precision and three times for Master. None has weapon tags or trade tags, so no raider
        or trader carries one. -->
 
   <ThingDef ParentName="Glittermatter_BaseGun">
@@ -41,8 +43,8 @@
       <RangedWeapon_Cooldown>1.6</RangedWeapon_Cooldown>
     </statBases>
     <costList>
-      <Glittermatter_Raw>75</Glittermatter_Raw>
-      <ComponentIndustrial>5</ComponentIndustrial>
+      <Glittermatter_Raw>66</Glittermatter_Raw>
+      <ComponentIndustrial>8</ComponentIndustrial>
     </costList>
     <verbs>
       <li>
@@ -101,8 +103,8 @@
       <RangedWeapon_Cooldown>1.6</RangedWeapon_Cooldown>
     </statBases>
     <costList>
-      <Glittermatter_Raw>150</Glittermatter_Raw>
-      <ComponentIndustrial>5</ComponentIndustrial>
+      <Glittermatter_Raw>132</Glittermatter_Raw>
+      <ComponentIndustrial>8</ComponentIndustrial>
     </costList>
     <verbs>
       <li>
@@ -163,8 +165,8 @@
       <RangedWeapon_Cooldown>0.28</RangedWeapon_Cooldown>
     </statBases>
     <costList>
-      <Glittermatter_Raw>225</Glittermatter_Raw>
-      <ComponentIndustrial>5</ComponentIndustrial>
+      <Glittermatter_Raw>198</Glittermatter_Raw>
+      <ComponentIndustrial>8</ComponentIndustrial>
     </costList>
     <verbs>
       <li>

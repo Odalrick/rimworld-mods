@@ -487,7 +487,7 @@ A conventional matterformed LMG — and, unlike vanilla's, a dedicated one.
 
 Vanilla's LMG does not read as a light machine gun. It hits harder than the assault rifle with a slower round and
 reaches less far, which is the profile of a full-calibre gun, not of a squad automatic weapon firing the rifle's
-cartridge. It is also cheaper than the assault rifle, because it takes fewer components.
+cartridge. It is also cheaper than the assault rifle, because it takes fewer components. So the line does not take its cost from vanilla's LMG. It takes the assault rifle's, plus a tenth, because a machine gun is a bigger, heavier, more complex weapon: 66 glittermatter and 8 components where the assault rifle line costs 60 and 7.
 
 The Matter LMG is the dedicated version: the assault rifle's round and the assault rifle's reach, fired in the LMG's
 six-round burst. It is literally the same round, just fired from a different platform. The damage comes down to the

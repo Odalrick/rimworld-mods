@@ -87,4 +87,24 @@
     </projectile>
   </ThingDef>
 
+  <!-- The same kind of bullet as the assault rifle's. The rifle meters its
+       liquid propellant to the target, and that is where the two extra points
+       of damage and the armour penetration come from: vanilla's bullet is 11
+       and sets no penetration, and the charge rifle's is 0.35. The picture is
+       vanilla's. -->
+  <ThingDef ParentName="BaseBullet">
+    <defName>Glittermatter_Bullet_LPAssaultRifle</defName>
+    <label>LP assault rifle bullet</label>
+    <graphicData>
+      <texPath>Things/Projectile/Bullet_Small</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+    <projectile>
+      <damageDef>Bullet</damageDef>
+      <damageAmountBase>13</damageAmountBase>
+      <armorPenetrationBase>0.28</armorPenetrationBase>
+      <speed>70</speed>
+    </projectile>
+  </ThingDef>
+
 </Defs>

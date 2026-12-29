@@ -445,6 +445,12 @@ Uses liquid propellant, allowing the weapon to meter the charge rather than acce
 technology serves the assault-rifle niche rather than creating a gimmick: reliable, controllable general-purpose
 performance.
 
+It fires the same kind of bullet as any assault rifle. The damage and the armour penetration come from adapting the shot
+to the target on the fly: 13 damage where the assault rifle's bullet does 11, and 28% armour penetration, between a rifle
+bullet's and the charge rifle's 35%. The variable propellant also makes the rifle harder to get used to, so its accuracy
+is the matter assault rifle's, Good, and no better. Against a Masterwork assault rifle it hits about as hard and less
+often, and is ahead only against armour.
+
 ### Terminal Warrant
 
 The assault rifle carrying the same fire-control system as the Mandated Deluge (see line 10): the shooter holds the

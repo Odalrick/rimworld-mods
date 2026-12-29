@@ -54,7 +54,7 @@ xp() {
 
     # A vanilla picture reused on purpose is named here. Anything else without
     # the prefix is taken for one of the mod's own textures missing it.
-    local path vanilla=" Things/Projectile/Bullet_Big "
+    local path vanilla=" Things/Projectile/Bullet_Big Things/Projectile/Bullet_Small "
     while read -r path; do
         [[ "$path" == Glittermatter/* || "$vanilla" == *" $path "* ]]
     done < <(grep -rho '<texPath>[^<]*</texPath>' "$DEFS" | sed -e 's|</\?texPath>||g')

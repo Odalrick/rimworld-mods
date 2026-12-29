@@ -5,9 +5,9 @@
 
        The matter assault rifle is the vanilla assault rifle at Good quality,
        which is its accuracy times 1.1 and nothing else, firing the vanilla
-       bullet. The LP assault rifle and the Terminal Warrant are stand-ins that
-       copy it, so that their textures can be judged in game and neither is
-       worse than the pattern below it.
+       bullet. The LP assault rifle is the same rifle firing a harder-hitting
+       round. The Terminal Warrant is a stand-in that copies the matter assault
+       rifle, so that its texture can be judged in game.
 
        The cost is the vanilla assault rifle's with its steel swapped for
        glittermatter for the Standard pattern, twice that glittermatter for
@@ -81,6 +81,8 @@
     <soundInteract>Interact_Rifle</soundInteract>
     <statBases>
       <Mass>3.5</Mass>
+      <!-- Good, like the matter assault rifle, and no better: a charge that
+           changes from shot to shot is harder to get used to. -->
       <AccuracyTouch>0.66</AccuracyTouch>
       <AccuracyShort>0.77</AccuracyShort>
       <AccuracyMedium>0.72</AccuracyMedium>
@@ -95,7 +97,7 @@
       <li>
         <verbClass>Verb_Shoot</verbClass>
         <hasStandardCommand>true</hasStandardCommand>
-        <defaultProjectile>Bullet_AssaultRifle</defaultProjectile>
+        <defaultProjectile>Glittermatter_Bullet_LPAssaultRifle</defaultProjectile>
         <warmupTime>1.0</warmupTime>
         <range>30.9</range>
         <burstShotCount>3</burstShotCount>

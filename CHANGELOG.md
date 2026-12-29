@@ -30,8 +30,9 @@ that is `0.x`.
   knife and a Good plasteel knife with no material to choose and no quality to
   roll.
 - **Glittermatter**: the assault rifle line — matter assault rifle, LP assault
-  rifle and Terminal Warrant. The matter assault rifle is a Good assault rifle;
-  the other two are stand-ins on its numbers.
+  rifle and Terminal Warrant. The matter assault rifle is a Good assault rifle,
+  the LP assault rifle hits harder and through more armour, and the Terminal
+  Warrant is a stand-in.
 - **Glittermatter**: the matter fabricator — a one-tile bench that makes the
   six matter weapons from glittermatter and components in seconds.
 - **Glittermatter**: the matter reactor is a vat — it can be walked past,

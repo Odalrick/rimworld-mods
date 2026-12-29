@@ -69,9 +69,9 @@ Deferred work, with the reason it was deferred. Entries move out of here when th
   does (`MortarRound_Ambient`, and `MortarRound_PreImpact` before it lands), so those can be tried before making an
   audio file. Deferred until the weapon's numbers have been played with.
 
-- **The LP assault rifle and the Terminal Warrant are stand-ins** — both copy the matter assault rifle's numbers and
-  fire vanilla's bullet, so that their textures can be judged in game. Deferred because their numbers are not decided;
-  the starting points for the Warrant are in `lore/weapons.md` beside the Mandated Deluge's.
+- **The Terminal Warrant is a stand-in** — it copies the matter assault rifle's numbers and fires vanilla's bullet, so
+  that its texture can be judged in game. Deferred because its numbers are not decided; the starting points are in
+  `lore/weapons.md` beside the Mandated Deluge's.
 
 - **The knives are drawn level and vanilla's may not be** — the knife textures lie horizontally, point to the right, and
   the defs copy the vanilla knife's `equippedAngleOffset` of -65. If vanilla draws its mêlée weapons on the diagonal, as

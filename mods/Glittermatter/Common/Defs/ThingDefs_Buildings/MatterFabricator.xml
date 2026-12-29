@@ -1,10 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Defs>
 
-  <!-- A stand-in so the matter weapons can be made in play. The cost, power
-       draw and research gate are the machining table's with its steel swapped
-       for glittermatter, and the mod's one research project; none of them is
-       decided. -->
+  <!-- The power draw is the machining table's and the research gate is the
+       mod's one research project; neither is decided. -->
   <ThingDef ParentName="BenchBase">
     <defName>Glittermatter_Fabricator</defName>
     <label>matter fabricator</label>
@@ -32,9 +30,13 @@
     <researchPrerequisites>
       <li>Glittermatter_Adaptation</li>
     </researchPrerequisites>
+    <!-- A third of the machining table's material, for a third of its
+         footprint, and an advanced component for the computing it takes to
+         hold a pattern. -->
     <costList>
-      <Glittermatter_Raw>150</Glittermatter_Raw>
+      <Glittermatter_Raw>50</Glittermatter_Raw>
       <ComponentIndustrial>5</ComponentIndustrial>
+      <ComponentSpacer>1</ComponentSpacer>
     </costList>
     <statBases>
       <WorkToBuild>3000</WorkToBuild>

@@ -432,7 +432,7 @@ dominating a specialised weapon inside its speciality.
 ### Matter assault rifle
 
 The boring answer is intentional: a cheap, deterministic assault rifle that is good at most ordinary firefights and
-exceptional at none of them.
+exceptional at none of them. It is the vanilla assault rifle at Good quality and nothing else: accuracy .66 / .77 / .72 / .61 where vanilla's is .60 / .70 / .65 / .55, with the same bullet, burst, cycle and range.
 
 ### LP assault rifle
 

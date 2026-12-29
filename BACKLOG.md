@@ -35,8 +35,7 @@ Deferred work, with the reason it was deferred. Entries move out of here when th
   a .NET SDK, which is not installed — the same blocker as the deconstruct patch.
 
 - **The remaining source art** — the source image for everything that has a texture is in `art/Glittermatter/`; the
-  generated reference sheets for the weapon lines not yet drawn are still outside the repo. The assault rifle line and
-  the LMG line have textures and no defs yet, so nothing draws them. When one is a keeper it goes in plain git, not LFS:
+  generated reference sheets for the weapon lines not yet drawn are still outside the repo. The LMG line has textures and no defs yet, so nothing draws it. When one is a keeper it goes in plain git, not LFS:
   git's trouble with binaries is churn rather than size. Deferred because they are drafts, and the rule is to commit the
   keeper, not the attempts. `art/<mod>/` at the repo root is the home, which keeps them out of the mod folder, since
   that ships to the Workshop, and out of `Common/Textures/`, since the game loads whatever it finds there into memory as
@@ -69,6 +68,10 @@ Deferred work, with the reason it was deferred. Entries move out of here when th
   rifle's sounds and vanilla's bullet picture. No vanilla gun's projectile carries a flight sound, but the mortar shell
   does (`MortarRound_Ambient`, and `MortarRound_PreImpact` before it lands), so those can be tried before making an
   audio file. Deferred until the weapon's numbers have been played with.
+
+- **The LP assault rifle and the Terminal Warrant are stand-ins** — both copy the matter assault rifle's numbers and fire
+  vanilla's bullet, so that their textures can be judged in game. Deferred because their numbers are not decided; the
+  starting points for the Warrant are in `lore/weapons.md` beside the Mandated Deluge's.
 
 - **The knives are drawn level and vanilla's may not be** — the knife textures lie horizontally, point to the right, and
   the defs copy the vanilla knife's `equippedAngleOffset` of -65. If vanilla draws its mêlée weapons on the diagonal, as

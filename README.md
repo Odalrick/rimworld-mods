@@ -17,8 +17,8 @@ Rather than leave anyone guessing, here is where:
   from Claude Code.
 - **Code and XML** — written with Claude Code, reviewed by me before it lands.
 - **Art** — generated with image models, then edited by hand. I had meant to draw it myself, and found I do not have the
-  interest to make anything passable. The source images are under `art/`, as they came; the textures the game loads are
-  cut and scaled from them.
+  interest to make anything passable. The source images are under `art/`, cropped to the drawing; the textures the game
+  loads are cut and scaled from them.
 
 Everything here is something I chose to keep, and I'm answerable for it either way.
 

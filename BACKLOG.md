@@ -35,16 +35,20 @@ Deferred work, with the reason it was deferred. Entries move out of here when th
   a .NET SDK, which is not installed — the same blocker as the deconstruct patch.
 
 - **The remaining source art** — the source image for everything that has a texture is in `art/Glittermatter/`; the
-  generated reference sheets for the weapon lines not yet drawn are still outside the repo. The assault rifle line and the LMG line have textures and no defs yet, so nothing draws them. When one is a keeper it goes in plain git, not LFS: git's trouble with binaries is
-  churn rather than size. Deferred because they are drafts, and the rule is to commit the keeper, not the attempts.
-  `art/<mod>/` at the repo root is the home, which keeps them out of the mod folder, since that ships to the Workshop,
-  and out of `Common/Textures/`, since the game loads whatever it finds there into memory as a texture.
+  generated reference sheets for the weapon lines not yet drawn are still outside the repo. The assault rifle line and
+  the LMG line have textures and no defs yet, so nothing draws them. When one is a keeper it goes in plain git, not LFS:
+  git's trouble with binaries is churn rather than size. Deferred because they are drafts, and the rule is to commit the
+  keeper, not the attempts. `art/<mod>/` at the repo root is the home, which keeps them out of the mod folder, since
+  that ships to the Workshop, and out of `Common/Textures/`, since the game loads whatever it finds there into memory as
+  a texture.
 
-- **The weapons and the fabricator are not gated or sold** — the sniper line (matter sniper rifle, Beamrider, Banshee), the shotgun line (matter shotgun, Thumper, Prayer), the knife line (matter knife, Plasedge) and the matter fabricator that makes them. The weapons' numbers and
-  costs are decided, and `lore/weapons.md` has them. What is borrowed: every weapon uses vanilla sounds and vanilla's
-  bullet picture, none has weapon tags or trade tags so no raider or trader carries one, and all of them sit behind
-  glittermatter adaptation, the only research there is. The fabricator's cost is decided; its power draw is the
-  machining table's. Deferred because the research that should gate each design is not designed yet.
+- **The weapons and the fabricator are not gated or sold** — the sniper line (matter sniper rifle, Beamrider, Banshee),
+  the shotgun line (matter shotgun, Thumper, Prayer), the knife line (matter knife, Plasedge) and the matter fabricator
+  that makes them. The weapons' numbers and costs are decided, and `lore/weapons.md` has them. What is borrowed: every
+  weapon uses vanilla sounds and vanilla's bullet picture, none has weapon tags or trade tags so no raider or trader
+  carries one, and all of them sit behind glittermatter adaptation, the only research there is. The fabricator's cost is
+  decided; its power draw is the machining table's. Deferred because the research that should gate each design is not
+  designed yet.
 
 - **Redraw the sniper rifles** — their textures are the generated drawings put through the flattening in
   `bin/cut-textures.py`, which removes detail and adds an outline but leaves the thin, realistic proportions. They look

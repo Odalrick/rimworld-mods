@@ -51,11 +51,6 @@ Deferred work, with the reason it was deferred. Entries move out of here when th
   adaptation, the only research there is. Deferred because the pattern tiers' stats, the dearer materials for Precision
   and Master, and the research that should gate each design are not designed yet.
 
-- **Let the fabricator be worked from any side** — it is one tile with no front, and its picture does not turn, but the
-  operator still stands in one cell that rotating the building moves. Vanilla has `multipleInteractionCellOffsets`, used
-  once, by Biotech's school desk; whether a work table's bill honours it is unknown and there is no disassembler here to
-  read `JobDriver_DoBill`. Deferred until it has been tried in game.
-
 - **Redraw the sniper rifles** — their textures are the generated drawings put through the flattening in
   `bin/cut-textures.py`, which removes detail and adds an outline but leaves the thin, realistic proportions. They look
   acceptable in game and no better. The fix is manual: thicker barrels and bodies, fewer and larger parts. Deferred

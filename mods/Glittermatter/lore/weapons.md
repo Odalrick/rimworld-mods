@@ -62,8 +62,10 @@ you need while raiders are attacking the door.
 A Precision pattern costs twice the glittermatter of the Standard one, and a Master pattern three times. The extra is
 not more material in the weapon. Glittermatter is thousands of different machines, adapted to whatever matter is free
 locally, and the higher patterns need the rarer ones. Using more glittermatter is a kind of sifting: the machines that
-are no use to the pattern are discarded, and only their energy is extracted. Much of the mass that went in is lost as
-dust.
+are no use to the pattern are discarded, and only their energy is extracted. Much of the mass that went in is lost as dust.
+
+That is the default. A Precision or Master pattern can also require more specialised material, where the weapon calls
+for it.
 
 ## The lines
 

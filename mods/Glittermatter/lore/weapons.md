@@ -351,7 +351,13 @@ The Thumper keeps the matter shotgun's cycle, hits harder and is slightly less a
 accuracy, without the Good-quality factor. Its damage is blunt, which no vanilla gun deals. Mechanoids carry far less
 blunt armour than sharp — a centipede 22% against 72% — and that is the line's anti-mech lean made plain. A heavier,
 slower single shot of 40 was considered and set aside: it would have made the weapon do the work, where the Thumper's
-point is that the round does. The Prayer has no numbers yet.
+point is that the round does.
+
+Its stopping power is 3.2, against 3 for the pump shotgun and the matter shotgun. A hit staggers anything whose body
+size is no greater than the stopping power, and a centipede's is 3.0: the Thumper staggers a centipede for certain, and
+nothing worse. The next size up is the tunneler's 3.5.
+
+The Prayer has no numbers yet.
 
 ## Line 8 — Chain shotgun
 

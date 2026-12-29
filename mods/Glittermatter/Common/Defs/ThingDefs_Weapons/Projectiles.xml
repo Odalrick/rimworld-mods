@@ -53,7 +53,10 @@
     <projectile>
       <damageDef>Blunt</damageDef>
       <damageAmountBase>25</damageAmountBase>
-      <stoppingPower>3</stoppingPower>
+      <!-- A centipede's body size is 3.0, the pump shotgun's stopping power
+           exactly. 3.2 staggers it for certain and nothing bigger: the next
+           body size up is the tunneler's 3.5. -->
+      <stoppingPower>3.2</stoppingPower>
       <speed>40</speed>
     </projectile>
   </ThingDef>

@@ -2,12 +2,17 @@
 """Turn source art into the textures the game loads.
 
     cut-textures.py clean SOURCE DESTINATION
+    cut-textures.py split SOURCE DESTINATION [DESTINATION ...]
     cut-textures.py plain PIXELS SOURCE TARGET [SOURCE TARGET ...]
     cut-textures.py flattened PIXELS SOURCE TARGET [SOURCE TARGET ...]
 
 `clean` prepares an image for art/: it crops to the drawn content and blanks
 the colour stored under fully transparent pixels, which an export can leave
 behind as a whole hidden sheet.
+
+`split` does the same for a sheet holding several drawings, writing one cleaned
+image per drawing. The drawings are found at the transparent gaps between them
+and taken in reading order: row by row, left to right within a row.
 
 `plain` and `flattened` cut square textures. Every source named in one call is
 placed on the same canvas size before scaling, so things drawn at one scale
@@ -29,6 +34,9 @@ from PIL import Image, ImageFilter
 
 # Alpha below this is treated as stray haze when finding the drawn content.
 CONTENT_ALPHA = 8
+# Empty rows or columns narrower than this are a gap inside one drawing, not
+# the space between two drawings on a sheet.
+SHEET_GAP = 16
 # Share of the canvas that the longest content axis fills.
 CANVAS_FILL = 0.94
 
@@ -56,6 +64,32 @@ def clean(image: Image.Image) -> Image.Image:
     image = image.crop(box)
     visible = image.getchannel("A").point(at_least(1))
     return Image.composite(image, Image.new("RGBA", image.size, (0, 0, 0, 0)), visible)
+
+
+def row_spans(content: Image.Image) -> list[tuple[int, int]]:
+    """The runs of rows holding content, as (top, bottom), joined across gaps narrower than SHEET_GAP."""
+    rows = content.tobytes()
+    spans: list[tuple[int, int]] = []
+    for row in range(content.height):
+        if not any(rows[row * content.width : (row + 1) * content.width]):
+            continue
+        if spans and row - spans[-1][1] < SHEET_GAP:
+            spans[-1] = (spans[-1][0], row + 1)
+        else:
+            spans.append((row, row + 1))
+    return spans
+
+
+def split(image: Image.Image) -> list[Image.Image]:
+    image = image.convert("RGBA")
+    content = image.getchannel("A").point(at_least(CONTENT_ALPHA))
+    drawings = []
+    for top, bottom in row_spans(content):
+        band = content.crop((0, top, content.width, bottom))
+        # Transposed, the band's columns are rows.
+        for left, right in row_spans(band.transpose(Image.Transpose.TRANSPOSE)):
+            drawings.append(clean(image.crop((left, top, right, bottom))))
+    return drawings
 
 
 def flatten(image: Image.Image) -> Image.Image:
@@ -115,6 +149,10 @@ def main() -> None:
     clean_command.add_argument("source", type=path_argument)
     clean_command.add_argument("destination", type=path_argument)
 
+    split_command = commands.add_parser("split")
+    split_command.add_argument("source", type=path_argument)
+    split_command.add_argument("destinations", type=path_argument, nargs="+", metavar="DESTINATION")
+
     for name in ("plain", "flattened"):
         cut_command = commands.add_parser(name)
         cut_command.add_argument("pixels", type=int)
@@ -124,6 +162,17 @@ def main() -> None:
 
     if arguments.command == "clean":
         save(clean(Image.open(arguments.source)), arguments.destination)
+        return
+
+    if arguments.command == "split":
+        drawings = split(Image.open(arguments.source))
+        if len(drawings) != len(arguments.destinations):
+            raise SystemExit(
+                f"{arguments.source} holds {len(drawings)} drawings, and {len(arguments.destinations)} destinations were named"
+            )
+        for drawing, destination in zip(drawings, arguments.destinations):
+            save(drawing, destination)
+            print(f"split    {destination}", file=sys.stderr)
         return
 
     pairs = paired(arguments.paths)

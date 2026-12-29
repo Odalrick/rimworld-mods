@@ -26,6 +26,21 @@ image.save(path)
 EOF
 }
 
+# Draw a sheet: opaque grey bars at the given "left top width height" boxes on
+# a 400 by 300 canvas whose transparent pixels carry a hidden bright colour.
+sheet() {
+    python3 -I - "$@" <<'EOF'
+import sys
+from PIL import Image
+
+image = Image.new("RGBA", (400, 300), (250, 40, 200, 0))
+for box in sys.argv[2:]:
+    left, top, width, height = (int(value) for value in box.split())
+    image.paste((120, 120, 120, 255), (left, top, left + width, top + height))
+image.save(sys.argv[1])
+EOF
+}
+
 # Print facts about an image, one "name value" pair per line.
 facts() {
     python3 -I - "$1" <<'EOF'
@@ -109,4 +124,36 @@ fact() {
     run "$SCRIPT" plain 64 "$FIXTURE/bar.png"
     [ "$status" -ne 0 ]
     [[ "$output" == *"come in pairs"* ]]
+}
+
+@test "split cuts a sheet into its drawings, in reading order" {
+    # Two rows of two. The second row's left bar starts further left than the
+    # first row's, so sorting by position alone would not give reading order.
+    sheet "$FIXTURE/sheet.png" "40 30 100 20" "220 20 150 40" "20 150 60 30" "200 160 120 50"
+    run "$SCRIPT" split "$FIXTURE/sheet.png" "$FIXTURE/a.png" "$FIXTURE/b.png" "$FIXTURE/c.png" "$FIXTURE/d.png"
+    [ "$status" -eq 0 ]
+    [ "$(fact "$FIXTURE/a.png" size)" = "100 20" ]
+    [ "$(fact "$FIXTURE/b.png" size)" = "150 40" ]
+    [ "$(fact "$FIXTURE/c.png" size)" = "60 30" ]
+    [ "$(fact "$FIXTURE/d.png" size)" = "120 50" ]
+    # Each drawing is cleaned on the way out.
+    [ "$(fact "$FIXTURE/a.png" hidden_colour_pixels)" = "0" ]
+}
+
+@test "split keeps parts of one drawing together across a narrow gap" {
+    # Two bars six pixels apart are one drawing with a gap in it; the third is
+    # far enough away to be another.
+    sheet "$FIXTURE/sheet.png" "20 40 80 30" "106 40 50 30" "260 40 70 30"
+    run "$SCRIPT" split "$FIXTURE/sheet.png" "$FIXTURE/a.png" "$FIXTURE/b.png"
+    [ "$status" -eq 0 ]
+    [ "$(fact "$FIXTURE/a.png" size)" = "136 30" ]
+    [ "$(fact "$FIXTURE/b.png" size)" = "70 30" ]
+}
+
+@test "split refuses a destination count that does not match the drawings" {
+    sheet "$FIXTURE/sheet.png" "40 30 100 20" "220 20 150 40"
+    run "$SCRIPT" split "$FIXTURE/sheet.png" "$FIXTURE/a.png"
+    [ "$status" -ne 0 ]
+    [[ "$output" == *"2 drawings"* ]]
+    [ ! -e "$FIXTURE/a.png" ]
 }

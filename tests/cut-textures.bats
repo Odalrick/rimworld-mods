@@ -1,0 +1,106 @@
+#!/usr/bin/env bats
+
+setup() {
+    REPO_ROOT="$(cd "$BATS_TEST_DIRNAME/.." && pwd)"
+    SCRIPT="$REPO_ROOT/bin/cut-textures.py"
+    FIXTURE="$(mktemp -d)"
+}
+
+teardown() {
+    rm -rf "$FIXTURE"
+}
+
+# Draw a fixture: an opaque grey bar of the given size, off-centre on a larger
+# canvas whose transparent pixels all carry a hidden bright colour.
+bar() {
+    python3 -I - "$1" "$2" "$3" <<'EOF'
+import sys
+from PIL import Image
+
+path, width, height = sys.argv[1], int(sys.argv[2]), int(sys.argv[3])
+image = Image.new("RGBA", (width + 90, height + 70), (250, 40, 200, 0))
+image.paste((120, 120, 120, 255), (30, 20, 30 + width, 20 + height))
+image.save(path)
+EOF
+}
+
+# Print facts about an image, one "name value" pair per line.
+facts() {
+    python3 -I - "$1" <<'EOF'
+import sys
+from PIL import Image
+
+image = Image.open(sys.argv[1]).convert("RGBA")
+alpha = image.getchannel("A")
+box = alpha.point(lambda value: 255 if value >= 128 else 0).getbbox()
+hidden = sum(1 for red, green, blue, opacity in image.getdata() if opacity == 0 and (red, green, blue) != (0, 0, 0))
+print("size", *image.size)
+print("opaque_width", box[2] - box[0])
+print("opaque_height", box[3] - box[1])
+print("hidden_colour_pixels", hidden)
+print("colours", len(set(image.convert("RGB").getdata())))
+EOF
+}
+
+fact() {
+    facts "$1" | sed -n "s/^$2 //p"
+}
+
+@test "the fixture hides colour under its transparency" {
+    # Without this, "clean leaves no hidden colour" would pass on a fixture
+    # that never had any.
+    bar "$FIXTURE/bar.png" 200 40
+    [ "$(fact "$FIXTURE/bar.png" hidden_colour_pixels)" -gt 0 ]
+    [ "$(fact "$FIXTURE/bar.png" size)" = "290 110" ]
+}
+
+@test "clean crops to the drawing and blanks the hidden colour" {
+    bar "$FIXTURE/bar.png" 200 40
+    run "$SCRIPT" clean "$FIXTURE/bar.png" "$FIXTURE/clean.png"
+    [ "$status" -eq 0 ]
+    [ "$(fact "$FIXTURE/clean.png" size)" = "200 40" ]
+    [ "$(fact "$FIXTURE/clean.png" hidden_colour_pixels)" = "0" ]
+}
+
+@test "plain cuts a square texture of the size asked for" {
+    bar "$FIXTURE/bar.png" 200 40
+    run "$SCRIPT" plain 64 "$FIXTURE/bar.png" "$FIXTURE/out/bar.png"
+    [ "$status" -eq 0 ]
+    [ "$(fact "$FIXTURE/out/bar.png" size)" = "64 64" ]
+    # The bar fills 94 % of the canvas: 60 of 64 pixels.
+    [ "$(fact "$FIXTURE/out/bar.png" opaque_width)" = "60" ]
+    [ "$(fact "$FIXTURE/out/bar.png" hidden_colour_pixels)" = "0" ]
+}
+
+@test "sources cut in one call keep their relative sizes" {
+    bar "$FIXTURE/long.png" 200 40
+    bar "$FIXTURE/short.png" 100 40
+    run "$SCRIPT" plain 64 "$FIXTURE/long.png" "$FIXTURE/out/long.png" "$FIXTURE/short.png" "$FIXTURE/out/short.png"
+    [ "$status" -eq 0 ]
+    [ "$(fact "$FIXTURE/out/long.png" opaque_width)" = "60" ]
+    [ "$(fact "$FIXTURE/out/short.png" opaque_width)" = "30" ]
+
+    # Cut alone, the short one fills its own canvas instead.
+    run "$SCRIPT" plain 64 "$FIXTURE/short.png" "$FIXTURE/out/alone.png"
+    [ "$(fact "$FIXTURE/out/alone.png" opaque_width)" = "60" ]
+}
+
+@test "flattened adds an outline around the silhouette" {
+    bar "$FIXTURE/bar.png" 200 40
+    "$SCRIPT" plain 256 "$FIXTURE/bar.png" "$FIXTURE/out/plain.png"
+    run "$SCRIPT" flattened 256 "$FIXTURE/bar.png" "$FIXTURE/out/flattened.png"
+    [ "$status" -eq 0 ]
+    [ "$(fact "$FIXTURE/out/flattened.png" size)" = "256 256" ]
+    # The outline thickens the bar; the plain cut is 48 pixels tall.
+    [ "$(fact "$FIXTURE/out/plain.png" opaque_height)" = "48" ]
+    [ "$(fact "$FIXTURE/out/flattened.png" opaque_height)" -gt 60 ]
+    # Grey fill plus the dark outline, where the plain cut has the fill alone.
+    [ "$(fact "$FIXTURE/out/plain.png" colours)" -lt "$(fact "$FIXTURE/out/flattened.png" colours)" ]
+}
+
+@test "an odd number of paths is refused" {
+    bar "$FIXTURE/bar.png" 200 40
+    run "$SCRIPT" plain 64 "$FIXTURE/bar.png"
+    [ "$status" -ne 0 ]
+    [[ "$output" == *"come in pairs"* ]]
+}

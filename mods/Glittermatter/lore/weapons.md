@@ -332,8 +332,7 @@ compressed gas charge, which throws a slow projectile with a HESH warhead. The r
 
 ### Prayer
 
-A revolver grenade launcher firing explosive nets. Massively complex to get right: an explosive net tangled in the
-cylinder is the obvious failure and the whole engineering problem. But when a scyther is at near-mêlée range, all you
+A grenade launcher fed from something like a hopper on top, firing explosive nets. The net tangles the one target it hits, then explodes. Massively complex to get right: an explosive net tangled in the hopper is the obvious failure and the whole engineering problem. But when a scyther is at near-mêlée range, all you
 have is a Prayer.
 
 ### Numbers

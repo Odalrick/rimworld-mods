@@ -134,7 +134,7 @@
   <ThingDef ParentName="Glittermatter_BaseGun">
     <defName>Glittermatter_Prayer</defName>
     <label>prayer</label>
-    <description>A revolver grenade launcher firing explosive nets. An explosive net tangled in the cylinder is the obvious failure and the whole engineering problem.
+    <description>A grenade launcher fed from a hopper on top, firing explosive nets. The net tangles its target, then explodes. An explosive net tangled in the hopper is the obvious failure and the whole engineering problem.
 
 When a scyther is at near-mêlée range, all you have is a Prayer.</description>
     <graphicData>

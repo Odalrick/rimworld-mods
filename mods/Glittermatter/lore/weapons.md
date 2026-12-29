@@ -595,6 +595,10 @@ The Banshee is the vanilla rifle at Masterwork: accuracy times 1.35, and damage 
 round guides itself, so its bonus to the shooter is six. It cannot fire at anything within 12.9 cells, just past the
 short accuracy band.
 
+It keeps the ordinary cycle, aim and then fire, where the Beamrider fires first. With the time in warmup, the shooter's
+trigger habits count in full — _trigger-happy_ and _careful shooter_, which as far as can be told act on warmup — and
+that suits a missile that guides itself: all the shooter contributes is when to let it go.
+
 Its range is the sniper rifle's and no more, deliberately. The longest turrets — the uranium slug turret, the
 mini-slugger, and the auto charge and auto inferno turrets of a mech cluster — reach 45.9, one cell further than any
 sniper rifle, so they can always shoot back. Letting the Banshee outrange them would make it more powerful than

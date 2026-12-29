@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <!-- The pump shotgun's blast with its armour penetration raised from 0.14 to
+       0.35, the charge rifle's figure. Penetration lives on the projectile, so
+       the matter shotgun needs one of its own. The picture is vanilla's big
+       bullet: one slug, where the pump shotgun throws pellets. -->
+  <ThingDef ParentName="BaseBullet">
+    <defName>Glittermatter_Bullet_MatterShotgun</defName>
+    <label>matter shotgun slug</label>
+    <graphicData>
+      <texPath>Things/Projectile/Bullet_Big</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+    <projectile>
+      <damageDef>Bullet</damageDef>
+      <damageAmountBase>18</damageAmountBase>
+      <stoppingPower>3</stoppingPower>
+      <armorPenetrationBase>0.35</armorPenetrationBase>
+      <speed>55</speed>
+    </projectile>
+  </ThingDef>
+
+</Defs>

@@ -3,9 +3,11 @@
 
   <!-- Line 12, the sniper niche: Standard, Precision and Master pattern.
 
-       Every number here is the vanilla sniper rifle's, and all three fire its
-       bullet with its sounds. The rifles differ only in name, texture and the
-       Banshee's minimum range, so nothing about their balance is decided yet.
+       The matter sniper rifle is decided: the vanilla sniper rifle at Good
+       quality, which is its accuracy times 1.1 and nothing else. The Beamrider
+       and the Banshee are stand-ins that copy it, so that neither is worse
+       than the pattern below it; the Banshee's minimum range is a first guess.
+       All three fire the vanilla bullet with the vanilla sounds.
 
        The cost is the vanilla sniper rifle's with its steel swapped for
        glittermatter for the Standard pattern, twice that glittermatter for
@@ -28,10 +30,10 @@
     </weaponClasses>
     <statBases>
       <Mass>4</Mass>
-      <AccuracyTouch>0.50</AccuracyTouch>
-      <AccuracyShort>0.70</AccuracyShort>
-      <AccuracyMedium>0.88</AccuracyMedium>
-      <AccuracyLong>0.90</AccuracyLong>
+      <AccuracyTouch>0.55</AccuracyTouch>
+      <AccuracyShort>0.77</AccuracyShort>
+      <AccuracyMedium>0.97</AccuracyMedium>
+      <AccuracyLong>0.99</AccuracyLong>
       <RangedWeapon_Cooldown>1.5</RangedWeapon_Cooldown>
     </statBases>
     <costList>
@@ -87,10 +89,10 @@
     </weaponClasses>
     <statBases>
       <Mass>4</Mass>
-      <AccuracyTouch>0.50</AccuracyTouch>
-      <AccuracyShort>0.70</AccuracyShort>
-      <AccuracyMedium>0.88</AccuracyMedium>
-      <AccuracyLong>0.90</AccuracyLong>
+      <AccuracyTouch>0.55</AccuracyTouch>
+      <AccuracyShort>0.77</AccuracyShort>
+      <AccuracyMedium>0.97</AccuracyMedium>
+      <AccuracyLong>0.99</AccuracyLong>
       <RangedWeapon_Cooldown>1.5</RangedWeapon_Cooldown>
     </statBases>
     <costList>
@@ -150,10 +152,10 @@ It started out as Probability Evaluating Neural Intelligence Subcritical Electro
     </weaponClasses>
     <statBases>
       <Mass>4</Mass>
-      <AccuracyTouch>0.50</AccuracyTouch>
-      <AccuracyShort>0.70</AccuracyShort>
-      <AccuracyMedium>0.88</AccuracyMedium>
-      <AccuracyLong>0.90</AccuracyLong>
+      <AccuracyTouch>0.55</AccuracyTouch>
+      <AccuracyShort>0.77</AccuracyShort>
+      <AccuracyMedium>0.97</AccuracyMedium>
+      <AccuracyLong>0.99</AccuracyLong>
       <RangedWeapon_Cooldown>1.5</RangedWeapon_Cooldown>
     </statBases>
     <costList>

@@ -20,9 +20,13 @@ covers why they are separate ThingDefs with no `CompQuality`.
 
 | Pattern       | Approx. vanilla quality equivalent   | Intent                                                                |
 | ------------- | ------------------------------------ | --------------------------------------------------------------------- |
-| **Standard**  | **Normal**                           | Cheap, deterministic mass production                                  |
+| **Standard**  | **Good**                             | Cheap, deterministic mass production                                  |
 | **Precision** | **Between Excellent and Masterwork** | Clearly superior engineered weapon, but not yet Masterwork-equivalent |
 | **Master**    | **About Masterwork**                 | Technology substitutes for exceptional craftsmanship                  |
+
+Standard is Good, one step above Normal. In vanilla a Good ranged weapon is a Normal one with its accuracy multiplied by
+1.1, and its damage and armour penetration untouched; those do not move until Masterwork. A slight accuracy boost is what
+makes sense for this tier.
 
 This is however more of a power budget, quality is very standard in what it affects; matter weapons distribute that
 power to get at the niche more directly. And there are a few weapons that are underpowered, "unusable" at the standard
@@ -62,7 +66,8 @@ you need while raiders are attacking the door.
 A Precision pattern costs twice the glittermatter of the Standard one, and a Master pattern three times. The extra is
 not more material in the weapon. Glittermatter is thousands of different machines, adapted to whatever matter is free
 locally, and the higher patterns need the rarer ones. Using more glittermatter is a kind of sifting: the machines that
-are no use to the pattern are discarded, and only their energy is extracted. Much of the mass that went in is lost as dust.
+are no use to the pattern are discarded, and only their energy is extracted. Much of the mass that went in is lost as
+dust.
 
 That is the default. A Precision or Master pattern can also require more specialised material, where the weapon calls
 for it.
@@ -314,7 +319,8 @@ the Storm gun's weather, but does not fit the weapon very well.
 ### Matter shotgun
 
 Pistol grip, roughly a SPAS-12. The niche stated plainly and made cheaply. A little stronger than a pump shotgun, as
-that is one of the weak vanilla weapons. Given the rest of the line, this is probably by giving it AP.
+that is one of the weak vanilla weapons, and given the rest of the line the strength is armour penetration: it fires a
+slug at 35%, the charge rifle's figure, where the pump shotgun's blast is 14%.
 
 ### Thumper
 

@@ -51,9 +51,11 @@ xp() {
     count=$(grep -rho '<texPath>' "$DEFS" | wc -l)
     [ "$count" -ge 2 ]
 
-    local path
+    # A vanilla picture reused on purpose is named here. Anything else without
+    # the prefix is taken for one of the mod's own textures missing it.
+    local path vanilla=" Things/Projectile/Bullet_Big "
     while read -r path; do
-        [[ "$path" == Glittermatter/* ]]
+        [[ "$path" == Glittermatter/* || "$vanilla" == *" $path "* ]]
     done < <(grep -rho '<texPath>[^<]*</texPath>' "$DEFS" | sed -e 's|</\?texPath>||g')
 }
 
@@ -178,4 +180,16 @@ xp() {
         checked=$((checked + 1))
     done
     [ "$checked" -ge 2 ]
+}
+
+@test "a projectile with the mod's prefix is one this mod defines" {
+    # A gun whose defaultProjectile names a def that does not exist is valid
+    # XML. Vanilla's own bullets carry no prefix and are not checked here.
+    local projectile checked=0
+    while read -r projectile; do
+        run bash -c "grep -rl '<defName>$projectile</defName>' '$WEAPONS' | wc -l"
+        [ "$output" = "1" ]
+        checked=$((checked + 1))
+    done < <(grep -rho '<defaultProjectile>Glittermatter_[^<]*' "$WEAPONS" | sed 's/<defaultProjectile>//' | sort -u)
+    [ "$checked" -ge 1 ]
 }

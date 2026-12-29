@@ -19,6 +19,13 @@ file size.
 bin/cut-textures.py clean ~/Pictures/export.png art/Glittermatter/thing.png
 ```
 
+An image holding several drawings goes through `split` instead, which finds the drawings at the transparent gaps between
+them and writes each out cleaned. The destinations are named in reading order: row by row, left to right within a row.
+
+```sh
+bin/cut-textures.py split ~/Pictures/sheet.png art/Glittermatter/first.png art/Glittermatter/second.png
+```
+
 A texture is then cut from the cleaned source with `plain` or `flattened`. Sources named in one call share a canvas
 size, so things drawn at one scale keep their relative sizes. Name them in separate calls and each fills its own canvas.
 
@@ -72,6 +79,28 @@ bin/cut-textures.py plain 128 \
     art/Glittermatter/prayer.png "$weapons/Prayer.png"
 ```
 
-The glittermatter resource is the exception. `glittermatter-blocks.png` holds all three stack sizes in one image, and
-the script does not split a sheet: the three were cut apart by hand at the transparent gaps between them, placed on one
-shared canvas size and scaled to 128 pixels as `plain` would.
+The assault rifle line and the LMG line came as one sheet of six, an assault rifle and an LMG on each row, and were
+split from it:
+
+```sh
+bin/cut-textures.py split ~/Pictures/sheet.png \
+    art/Glittermatter/matter-assault-rifle.png art/Glittermatter/matter-lmg.png \
+    art/Glittermatter/lp-assault-rifle.png art/Glittermatter/mini-gatling.png \
+    art/Glittermatter/terminal-warrant.png art/Glittermatter/mandated-deluge.png
+```
+
+All six are cut together, so an LMG stays larger than an assault rifle as drawn. They need no flattening either:
+
+```sh
+bin/cut-textures.py plain 128 \
+    art/Glittermatter/matter-assault-rifle.png "$weapons/MatterAssaultRifle.png" \
+    art/Glittermatter/lp-assault-rifle.png "$weapons/LPAssaultRifle.png" \
+    art/Glittermatter/terminal-warrant.png "$weapons/TerminalWarrant.png" \
+    art/Glittermatter/matter-lmg.png "$weapons/MatterLMG.png" \
+    art/Glittermatter/mini-gatling.png "$weapons/MiniGatling.png" \
+    art/Glittermatter/mandated-deluge.png "$weapons/MandatedDeluge.png"
+```
+
+The glittermatter resource is the exception. `glittermatter-blocks.png` holds all three stack sizes in one image, kept
+whole, and its textures predate `split`: the three were cut apart by hand at the transparent gaps between them, placed
+on one shared canvas size and scaled to 128 pixels as `plain` would.

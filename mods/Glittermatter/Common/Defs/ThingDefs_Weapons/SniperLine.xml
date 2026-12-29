@@ -17,6 +17,7 @@
     <graphicData>
       <texPath>Glittermatter/Things/Item/Equipment/WeaponRanged/MatterSniperRifle</texPath>
       <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>1.2</drawSize>
     </graphicData>
     <soundInteract>Interact_Rifle</soundInteract>
     <weaponClasses>
@@ -72,6 +73,7 @@
     <graphicData>
       <texPath>Glittermatter/Things/Item/Equipment/WeaponRanged/Beamrider</texPath>
       <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>1.2</drawSize>
     </graphicData>
     <soundInteract>Interact_Rifle</soundInteract>
     <weaponClasses>
@@ -131,6 +133,7 @@ It started out as Probability Evaluating Neural Intelligence Subcritical Electro
     <graphicData>
       <texPath>Glittermatter/Things/Item/Equipment/WeaponRanged/Banshee</texPath>
       <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>1.4</drawSize>
     </graphicData>
     <soundInteract>Interact_Rifle</soundInteract>
     <weaponClasses>

@@ -341,11 +341,11 @@ have is a Prayer.
 The vanilla row is read from the 1.7.5041 defs. Accuracy is touch, short, medium and long. All four share a range of
 15.9, a warmup of 0.9 seconds and a cooldown of 1.25.
 
-| Weapon         | Damage | Against armour       | Projectile speed | Accuracy              |
-| -------------- | ------ | -------------------- | ---------------- | --------------------- |
-| Pump shotgun   | 18     | Sharp, 14%           | 55               | .80 / .87 / .77 / .64 |
-| Matter shotgun | 18     | Sharp, 35%           | 55               | .88 / .96 / .85 / .70 |
-| Thumper        | 25     | Blunt                | 40               | .80 / .87 / .77 / .64 |
+| Weapon         | Damage | Against armour | Projectile speed | Accuracy              |
+| -------------- | ------ | -------------- | ---------------- | --------------------- |
+| Pump shotgun   | 18     | Sharp, 14%     | 55               | .80 / .87 / .77 / .64 |
+| Matter shotgun | 18     | Sharp, 35%     | 55               | .88 / .96 / .85 / .70 |
+| Thumper        | 25     | Blunt          | 40               | .80 / .87 / .77 / .64 |
 
 The Thumper keeps the matter shotgun's cycle, hits harder and is slightly less accurate: the pump shotgun's own
 accuracy, without the Good-quality factor. Its damage is blunt, which no vanilla gun deals. Mechanoids carry far less

@@ -101,6 +101,16 @@ bin/cut-textures.py plain 128 \
     art/Glittermatter/mandated-deluge.png "$weapons/MandatedDeluge.png"
 ```
 
+The knife line came as a sheet of two, the matter knife above the Plasedge, and is cut the same way:
+
+```sh
+bin/cut-textures.py split ~/Pictures/sheet.png art/Glittermatter/matter-knife.png art/Glittermatter/plasedge.png
+melee=mods/Glittermatter/Common/Textures/Glittermatter/Things/Item/Equipment/WeaponMelee
+bin/cut-textures.py plain 128 \
+    art/Glittermatter/matter-knife.png "$melee/MatterKnife.png" \
+    art/Glittermatter/plasedge.png "$melee/Plasedge.png"
+```
+
 The glittermatter resource is the exception. `glittermatter-blocks.png` holds all three stack sizes in one image, kept
 whole, and its textures predate `split`: the three were cut apart by hand at the transparent gaps between them, placed
 on one shared canvas size and scaled to 128 pixels as `plain` would.

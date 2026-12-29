@@ -35,8 +35,7 @@ Deferred work, with the reason it was deferred. Entries move out of here when th
   a .NET SDK, which is not installed — the same blocker as the deconstruct patch.
 
 - **The remaining source art** — the source image for everything that has a texture is in `art/Glittermatter/`; the
-  generated reference sheets for the weapon lines not yet drawn are still outside the repo. The assault rifle line and
-  the LMG line have textures and no defs yet, so nothing draws them. When one is a keeper it goes in plain git, not LFS:
+  generated reference sheets for the weapon lines not yet drawn are still outside the repo. The assault rifle line, the LMG line and the knife line have textures and no defs yet, so nothing draws them. The knife line has no Master pattern, and so no third texture. When one is a keeper it goes in plain git, not LFS:
   git's trouble with binaries is churn rather than size. Deferred because they are drafts, and the rule is to commit the
   keeper, not the attempts. `art/<mod>/` at the repo root is the home, which keeps them out of the mod folder, since
   that ships to the Workshop, and out of `Common/Textures/`, since the game loads whatever it finds there into memory as

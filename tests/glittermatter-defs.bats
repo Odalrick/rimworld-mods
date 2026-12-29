@@ -9,6 +9,7 @@ setup() {
     ITEMS="$DEFS/ThingDefs_Items/Glittermatter.xml"
     BUILDINGS="$DEFS/ThingDefs_Buildings/MatterReactor.xml"
     WEAPONS="$DEFS/ThingDefs_Weapons"
+    BASES="Glittermatter_BaseGun Glittermatter_BaseMeleeWeapon"
 }
 
 # Evaluate an XPath expression against a def file.
@@ -81,35 +82,41 @@ xp() {
         [ "$output" = "0" ]
     done
 
-    # Every vanilla gun base above BaseGun adds CompQuality, so the weapons
-    # hang off the mod's own base, and that base hangs off BaseWeapon.
-    run xp 'string(/Defs/ThingDef[@Name="Glittermatter_BaseGun"]/@ParentName)' "$WEAPONS/BaseMatterWeapons.xml"
-    [ "$output" = "BaseWeapon" ]
+    # The vanilla bases that weapons are normally built on add CompQuality, so
+    # the weapons hang off the mod's own bases, and those hang off BaseWeapon.
+    local base
+    for base in $BASES; do
+        run xp "string(/Defs/ThingDef[@Name=\"$base\"]/@ParentName)" "$WEAPONS/BaseMatterWeapons.xml"
+        [ "$output" = "BaseWeapon" ]
+    done
 
-    # A line is three patterns: Standard, Precision and Master.
+    # A line is Standard, Precision and Master, or the first two where no
+    # Master pattern has been thought of.
     local line_files=0
     for file in "$WEAPONS"/*Line.xml; do
         run xp 'count(/Defs/ThingDef[defName])' "$file"
-        [ "$output" = "3" ]
-        run xp 'count(/Defs/ThingDef[defName][@ParentName!="Glittermatter_BaseGun"])' "$file"
+        [[ "$output" == 2 || "$output" == 3 ]]
+        run xp 'count(/Defs/ThingDef[defName][@ParentName!="Glittermatter_BaseGun" and @ParentName!="Glittermatter_BaseMeleeWeapon"])' "$file"
         [ "$output" = "0" ]
         line_files=$((line_files + 1))
     done
-    [ "$line_files" -ge 2 ]
+    [ "$line_files" -ge 3 ]
 }
 
 @test "matter weapons are made at a bench this mod defines" {
     # A recipe user that names a def which does not exist is not an XML error;
     # the weapons would simply be unmakeable, or the game would complain at load.
-    run xp 'count(/Defs/ThingDef[@Name="Glittermatter_BaseGun"]/recipeMaker/recipeUsers/li)' "$WEAPONS/BaseMatterWeapons.xml"
-    [ "$output" = "1" ]
+    local base bench
+    for base in $BASES; do
+        run xp "count(/Defs/ThingDef[@Name=\"$base\"]/recipeMaker/recipeUsers/li)" "$WEAPONS/BaseMatterWeapons.xml"
+        [ "$output" = "1" ]
 
-    local bench
-    bench=$(xp 'string(/Defs/ThingDef[@Name="Glittermatter_BaseGun"]/recipeMaker/recipeUsers/li)' "$WEAPONS/BaseMatterWeapons.xml")
-    [[ "$bench" == Glittermatter_* ]]
+        bench=$(xp "string(/Defs/ThingDef[@Name=\"$base\"]/recipeMaker/recipeUsers/li)" "$WEAPONS/BaseMatterWeapons.xml")
+        [[ "$bench" == Glittermatter_* ]]
 
-    run xp "string(/Defs/ThingDef[defName=\"$bench\"]/thingClass)" "$DEFS/ThingDefs_Buildings/MatterFabricator.xml"
-    [ "$output" = "Building_WorkTable" ]
+        run xp "string(/Defs/ThingDef[defName=\"$bench\"]/thingClass)" "$DEFS/ThingDefs_Buildings/MatterFabricator.xml"
+        [ "$output" = "Building_WorkTable" ]
+    done
 }
 
 @test "matter weapons cost glittermatter and no steel" {
@@ -123,7 +130,7 @@ xp() {
         [ "$output" = "0" ]
         checked=$((checked + 1))
     done
-    [ "$checked" -ge 2 ]
+    [ "$checked" -ge 3 ]
 }
 
 @test "every work table has a work giver handing out its bills" {
@@ -176,10 +183,13 @@ xp() {
         master=$(xp 'string(/Defs/ThingDef[defName][3]/costList/Glittermatter_Raw)' "$file")
         [ "$standard" -gt 0 ]
         [ "$precision" -eq $((standard * 2)) ]
-        [ "$master" -eq $((standard * 3)) ]
+        # A line without a Master pattern has no third def.
+        if [ -n "$master" ]; then
+            [ "$master" -eq $((standard * 3)) ]
+        fi
         checked=$((checked + 1))
     done
-    [ "$checked" -ge 2 ]
+    [ "$checked" -ge 3 ]
 }
 
 @test "a projectile with the mod's prefix is one this mod defines" {

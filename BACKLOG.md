@@ -35,15 +35,12 @@ Deferred work, with the reason it was deferred. Entries move out of here when th
   a .NET SDK, which is not installed — the same blocker as the deconstruct patch.
 
 - **The remaining source art** — the source image for everything that has a texture is in `art/Glittermatter/`; the
-  generated reference sheets for the weapon lines not yet drawn are still outside the repo. The assault rifle line, the
-  LMG line and the knife line have textures and no defs yet, so nothing draws them. The knife line has no Master
-  pattern, and so no third texture. When one is a keeper it goes in plain git, not LFS: git's trouble with binaries is
+  generated reference sheets for the weapon lines not yet drawn are still outside the repo. The assault rifle line and the LMG line have textures and no defs yet, so nothing draws them. When one is a keeper it goes in plain git, not LFS: git's trouble with binaries is
   churn rather than size. Deferred because they are drafts, and the rule is to commit the keeper, not the attempts.
   `art/<mod>/` at the repo root is the home, which keeps them out of the mod folder, since that ships to the Workshop,
   and out of `Common/Textures/`, since the game loads whatever it finds there into memory as a texture.
 
-- **The weapons and the fabricator are not gated or sold** — the sniper line (matter sniper rifle, Beamrider, Banshee),
-  the shotgun line (matter shotgun, Thumper, Prayer) and the matter fabricator that makes them. The weapons' numbers and
+- **The weapons and the fabricator are not gated or sold** — the sniper line (matter sniper rifle, Beamrider, Banshee), the shotgun line (matter shotgun, Thumper, Prayer), the knife line (matter knife, Plasedge) and the matter fabricator that makes them. The weapons' numbers and
   costs are decided, and `lore/weapons.md` has them. What is borrowed: every weapon uses vanilla sounds and vanilla's
   bullet picture, none has weapon tags or trade tags so no raider or trader carries one, and all of them sit behind
   glittermatter adaptation, the only research there is. The fabricator's cost is decided; its power draw is the
@@ -68,6 +65,11 @@ Deferred work, with the reason it was deferred. Entries move out of here when th
   rifle's sounds and vanilla's bullet picture. No vanilla gun's projectile carries a flight sound, but the mortar shell
   does (`MortarRound_Ambient`, and `MortarRound_PreImpact` before it lands), so those can be tried before making an
   audio file. Deferred until the weapon's numbers have been played with.
+
+- **The knives are drawn level and vanilla's may not be** — the knife textures lie horizontally, point to the right, and
+  the defs copy the vanilla knife's `equippedAngleOffset` of -65. If vanilla draws its mêlée weapons on the diagonal, as
+  remembered, a matter knife lies differently on the ground and sits at the wrong angle in the hand. Deferred until one
+  has been seen in game; the fix is a rotation in the cut or a different angle in the def.
 
 - **Reactor balance** — output rate, power draw and build cost are all first-pass. They want play testing rather than
   arithmetic.

@@ -1,0 +1,114 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <!-- Line 1, the knife niche: Standard and Precision pattern. There is no
+       Master pattern.
+
+       Each is a vanilla knife of Good quality with its numbers written out,
+       since a matter weapon has no stuff and no quality to multiply by. Good
+       multiplies mêlée damage by 1.1. Steel changes nothing. Plasteel
+       multiplies sharp damage by 1.1, blunt damage by 0.9, cooldown by 0.8
+       and hit points by 2.8.
+
+       The cost is the vanilla knife's 30 of its stuff as glittermatter for the
+       Standard pattern, and twice that for Precision. Neither has weapon tags
+       or trade tags, so no raider or trader carries one. -->
+
+  <!-- A Good steel knife: handle 9, blade 12 and point 13, each times 1.1. -->
+  <ThingDef ParentName="Glittermatter_BaseMeleeWeapon">
+    <defName>Glittermatter_MatterKnife</defName>
+    <label>matter knife</label>
+    <description>The basic matterformed knife. The fabrication program produces the same knife every time: no choice of material, and nothing left to the maker's skill.</description>
+    <graphicData>
+      <texPath>Glittermatter/Things/Item/Equipment/WeaponMelee/MatterKnife</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+    <weaponClasses>
+      <li>MeleePiercer</li>
+    </weaponClasses>
+    <statBases>
+      <Mass>0.5</Mass>
+    </statBases>
+    <costList>
+      <Glittermatter_Raw>30</Glittermatter_Raw>
+    </costList>
+    <equippedAngleOffset>-65</equippedAngleOffset>
+    <tools>
+      <li>
+        <label>handle</label>
+        <capacities>
+          <li>Blunt</li>
+        </capacities>
+        <power>9.9</power>
+        <cooldownTime>2</cooldownTime>
+      </li>
+      <li>
+        <label>blade</label>
+        <capacities>
+          <li>Cut</li>
+        </capacities>
+        <power>13.2</power>
+        <cooldownTime>1.5</cooldownTime>
+      </li>
+      <li>
+        <label>point</label>
+        <capacities>
+          <li>Stab</li>
+        </capacities>
+        <power>14.3</power>
+        <cooldownTime>2</cooldownTime>
+      </li>
+    </tools>
+  </ThingDef>
+
+  <!-- A Good plasteel knife: handle 9 times 0.9 times 1.1; blade 12 and point
+       13 times 1.1 times 1.1; every cooldown times 0.8; hit points 100 times
+       2.8. -->
+  <ThingDef ParentName="Glittermatter_BaseMeleeWeapon">
+    <defName>Glittermatter_Plasedge</defName>
+    <label>plasedge</label>
+    <description>A matterformed knife of fixed composite design. Glittermatter supplies the structure, and a small amount of plasteel is concentrated where it matters: the edge. Fast, precise and vicious.</description>
+    <graphicData>
+      <texPath>Glittermatter/Things/Item/Equipment/WeaponMelee/Plasedge</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+    <weaponClasses>
+      <li>MeleePiercer</li>
+    </weaponClasses>
+    <statBases>
+      <Mass>0.5</Mass>
+      <MaxHitPoints>280</MaxHitPoints>
+    </statBases>
+    <costList>
+      <Glittermatter_Raw>60</Glittermatter_Raw>
+    </costList>
+    <equippedAngleOffset>-65</equippedAngleOffset>
+    <tools>
+      <li>
+        <label>handle</label>
+        <capacities>
+          <li>Blunt</li>
+        </capacities>
+        <power>8.91</power>
+        <cooldownTime>1.6</cooldownTime>
+      </li>
+      <li>
+        <label>blade</label>
+        <capacities>
+          <li>Cut</li>
+        </capacities>
+        <power>14.52</power>
+        <cooldownTime>1.2</cooldownTime>
+      </li>
+      <li>
+        <label>point</label>
+        <capacities>
+          <li>Stab</li>
+        </capacities>
+        <power>15.73</power>
+        <cooldownTime>1.6</cooldownTime>
+      </li>
+    </tools>
+  </ThingDef>
+
+</Defs>

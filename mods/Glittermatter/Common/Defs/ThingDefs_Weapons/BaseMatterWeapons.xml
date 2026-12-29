@@ -31,4 +31,31 @@
     </recipeMaker>
   </ThingDef>
 
+  <!-- Vanilla's BaseMeleeWeapon the same way: no art, no quality, and made at
+       the fabricator where vanilla's is made at a smithy. Vanilla's mêlée
+       weapons also take a stuff; a matter weapon is one fixed design. -->
+  <ThingDef Name="Glittermatter_BaseMeleeWeapon" Abstract="True" ParentName="BaseWeapon">
+    <techLevel>Industrial</techLevel>
+    <smeltable>false</smeltable>
+    <thingCategories>
+      <li>WeaponsMelee</li>
+    </thingCategories>
+    <weaponClasses>
+      <li>Melee</li>
+    </weaponClasses>
+    <statBases>
+      <Flammability>0.5</Flammability>
+      <WorkToMake>600</WorkToMake>
+    </statBases>
+    <recipeMaker>
+      <workSpeedStat>GeneralLaborSpeed</workSpeedStat>
+      <workSkill>Crafting</workSkill>
+      <effectWorking>Smith</effectWorking>
+      <soundWorking>Recipe_Machining</soundWorking>
+      <recipeUsers>
+        <li>Glittermatter_Fabricator</li>
+      </recipeUsers>
+    </recipeMaker>
+  </ThingDef>
+
 </Defs>

@@ -137,6 +137,21 @@ which could be an advantage in itself.
 A fixed composite design rather than a Stuff weapon. Glittermatter supplies the structure and a small amount of plasteel
 is concentrated where it matters: the edge. Its performance budget leans into attack speed as well as damage/AP.
 
+### Numbers
+
+Both are a vanilla knife of Good quality, with the numbers a stuff and a quality would have produced written out. The
+vanilla row is read from the 1.7.5041 defs; each attack is damage and cooldown in seconds.
+
+| Weapon       | Equivalent to       | Handle, blunt | Blade, cut   | Point, stab  | Hit points | Glittermatter |
+| ------------ | ------------------- | ------------- | ------------ | ------------ | ---------- | ------------- |
+| Knife        | Normal, steel       | 9 / 2.0       | 12 / 1.5     | 13 / 2.0     | 100        |               |
+| Matter knife | Good steel knife    | 9.9 / 2.0     | 13.2 / 1.5   | 14.3 / 2.0   | 100        | 30            |
+| Plasedge     | Good plasteel knife | 8.91 / 1.6    | 14.52 / 1.2  | 15.73 / 1.6  | 280        | 60            |
+
+Good multiplies mêlée damage by 1.1. Steel changes nothing. Plasteel multiplies sharp damage by 1.1, blunt damage by 0.9,
+every cooldown by 0.8 and hit points by 2.8. The Plasedge is exactly the plasteel knife, and the matter knife exactly the
+steel one. There is no Master pattern: nobody knows yet what it would be.
+
 ## Line 2 — Sword
 
 **Niche: heavy mêlée.** More decisive individual attacks than the knife line, with greater commitment between attacks.

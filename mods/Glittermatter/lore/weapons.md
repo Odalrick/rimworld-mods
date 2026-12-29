@@ -361,7 +361,9 @@ nothing worse. The next size up is the tunneler's 3.5.
 The point of the Prayer is damage. That is why the net is explosive: the net is only the delivery mechanism for the
 damage, as HESH is for the Thumper, so its damage is blunt too. It hits the one target it tangles. The tangle itself is
 a quarter of a second of stun and no more; a net that held its target for seconds was considered and is not what the
-weapon is. Short as it is, well below the cycle time, the interruption is valuable: the target still has to complete whatever it was doing, and a net landing makes it start again. That an interrupted target restarts its aim has not been confirmed in game.
+weapon is. Short as it is, well below the cycle time, the interruption is valuable: the target still has to complete
+whatever it was doing, and a net landing makes it start again. That an interrupted target restarts its aim has not been
+confirmed in game.
 
 Its accuracy is the pump shotgun's at Masterwork, which reaches the cap inside 25 cells, so within its range the weapon
 does not miss. At 30 damage on the line's cycle that is 14 damage a second, above what vanilla's chain shotgun manages

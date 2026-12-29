@@ -140,3 +140,26 @@ xp() {
     done < <(grep -rl '<thingClass>Building_WorkTable</thingClass>' "$DEFS" | xargs -r grep -ho '<defName>[^<]*' | sed 's/<defName>//')
     [ "$checked" -ge 1 ]
 }
+
+@test "the reactor stores raw glittermatter and nothing else" {
+    # The fixed filter is the one the player cannot widen. A category in it,
+    # or a second def, would turn every reactor into a general shelf.
+    local filter='/Defs/ThingDef[defName="Glittermatter_Reactor"]/building/fixedStorageSettings/filter'
+    run xp 'string(/Defs/ThingDef[defName="Glittermatter_Reactor"]/thingClass)' "$BUILDINGS"
+    [ "$output" = "Building_Storage" ]
+    run xp "string($filter/thingDefs/li)" "$BUILDINGS"
+    [ "$output" = "Glittermatter_Raw" ]
+    run xp "count($filter/*)" "$BUILDINGS"
+    [ "$output" = "1" ]
+    run xp "count($filter/thingDefs/li)" "$BUILDINGS"
+    [ "$output" = "1" ]
+}
+
+@test "the fabricator links to a facility this mod defines" {
+    local facility
+    facility=$(xp 'string(/Defs/ThingDef[defName="Glittermatter_Fabricator"]/comps/li[@Class="CompProperties_AffectedByFacilities"]/linkableFacilities/li)' "$DEFS/ThingDefs_Buildings/MatterFabricator.xml")
+    [[ "$facility" == Glittermatter_* ]]
+
+    run xp "count(/Defs/ThingDef[defName=\"$facility\"]/comps/li[@Class=\"CompProperties_Facility\"])" "$BUILDINGS"
+    [ "$output" = "1" ]
+}

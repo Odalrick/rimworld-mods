@@ -25,6 +25,14 @@ colonists work out quickly that this is the cheapest way to make something go aw
 It does not discriminate, and it is a box a metre on a side. What that implies about the disposal of things larger than
 litter is obvious to everyone and discussed by nobody.
 
+## The vat
+
+The reactor is a vat, and it keeps what it makes. Finished glittermatter is stored in it, five stacks deep, and nothing
+else is. It does not fill the room either: there is space to squeeze past one.
+
+To a matter fabricator the vat is the hopper that provides its feedstock. A fabricator with vats linked to it works
+faster, up to three of them.
+
 ## Slow on purpose
 
 It is neither fast nor efficient. It simply never stops, and it never asks anyone to do the work. A colony scales its
@@ -53,6 +61,11 @@ Points where the mod's mechanics do not match the fiction, recorded rather than 
 
 - **It eats nothing.** The leaching tunnels are flavour on the power draw; the reactor consumes watts and no matter at
   all, and does not care what is under it.
+- **It does not fill itself.** What the reactor makes appears beside it, and a colonist carries it into the vat. The
+  vanilla spawner does not put its output into its own building's storage.
+- **A fabricator does not need a vat.** The vat is meant to be the hopper a fabricator cannot run without. Vanilla can
+  require a linked building for research and for nothing else, so the link is a speed bonus, and the operator carries
+  the feedstock across by hand. Both of these need C#; see `BACKLOG.md`.
 - **It does not clear rubbish.** Filth and dropped junk within reach should be collected and destroyed, the way the
   trashcan mods do it — as flavour, not throughput, so output stays on the reactor's own clock. No vanilla comp destroys
   filth, so this needs C#; see `BACKLOG.md`.

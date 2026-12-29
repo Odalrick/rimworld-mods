@@ -56,5 +56,10 @@ Deferred work, with the reason it was deferred. Entries move out of here when th
   acceptable in game and no better. The fix is manual: thicker barrels and bodies, fewer and larger parts. Deferred
   because the flattened versions are good enough to keep working with.
 
+- **The vat should feed the fabricator, and fill itself** — the reactor stores glittermatter and speeds up a linked
+  fabricator, but its output still lands beside it for hauling, the fabricator works without any vat, and the operator
+  carries the feedstock across. A vat that fills itself and a fabricator that requires one both need C#, and therefore a
+  .NET SDK. Deferred with that; with code available the whole workflow may be redesigned instead of patched.
+
 - **Reactor balance** — output rate, power draw and build cost are all first-pass. They want play testing rather than
   arithmetic.

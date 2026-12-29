@@ -28,3 +28,6 @@ that is `0.x`.
   the same way, on vanilla pump shotgun stats.
 - **Glittermatter**: the matter fabricator — a one-tile bench that makes the
   six matter weapons from glittermatter and components in seconds.
+- **Glittermatter**: the matter reactor is a vat — it can be walked past,
+  stores five stacks of raw glittermatter and nothing else, and each one linked
+  to a matter fabricator adds 100% to its work speed, up to three.

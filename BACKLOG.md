@@ -45,11 +45,11 @@ Deferred work, with the reason it was deferred. Entries move out of here when th
   shotgun line (matter shotgun, Thumper, Prayer) and the matter fabricator that makes them have defs so their textures
   can be judged in game and the weapons made in play, and nothing more. Each line carries its vanilla counterpart's
   numbers, projectile and sounds, the sniper rifle's and the pump shotgun's, so the Thumper and the Prayer fire shotgun
-  blasts. The only difference within a line is the Banshee's minimum range, itself a first guess. Every pattern costs
-  what the Standard one should — the vanilla weapon's steel as glittermatter, its components unchanged — and takes ten
-  seconds to make. The fabricator's cost is decided; its power draw is the machining table's, and it sits behind
-  glittermatter adaptation, the only research there is. Deferred because the pattern tiers' stats, the dearer materials
-  for Precision and Master, and the research that should gate each design are not designed yet.
+  blasts. The only difference within a line is the Banshee's minimum range, itself a first guess. The costs are decided:
+  the vanilla weapon's steel as glittermatter for Standard, twice and three times that for Precision and Master,
+  components unchanged. Each takes ten seconds to make. The fabricator's cost is decided; its power draw is the
+  machining table's, and it sits behind glittermatter adaptation, the only research there is. Deferred because the
+  pattern tiers' stats and the research that should gate each design are not designed yet.
 
 - **Redraw the sniper rifles** — their textures are the generated drawings put through the flattening in
   `bin/cut-textures.py`, which removes detail and adds an outline but leaves the thin, realistic proportions. They look

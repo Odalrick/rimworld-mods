@@ -8,8 +8,9 @@
        only in name and texture, so nothing about their balance is decided yet.
 
        The cost is the vanilla pump shotgun's with its steel swapped for
-       glittermatter, the same for all three patterns. None has weapon tags or
-       trade tags, so raiders and traders do not carry them. -->
+       glittermatter for the Standard pattern, twice that glittermatter for
+       Precision and three times for Master. None has weapon tags or trade
+       tags, so raiders and traders do not carry them. -->
 
   <ThingDef ParentName="Glittermatter_BaseGun">
     <defName>Glittermatter_MatterShotgun</defName>
@@ -89,7 +90,7 @@
       <RangedWeapon_Cooldown>1.25</RangedWeapon_Cooldown>
     </statBases>
     <costList>
-      <Glittermatter_Raw>60</Glittermatter_Raw>
+      <Glittermatter_Raw>120</Glittermatter_Raw>
       <ComponentIndustrial>3</ComponentIndustrial>
     </costList>
     <verbs>
@@ -148,7 +149,7 @@ When a scyther is at near-mêlée range, all you have is a Prayer.</description>
       <RangedWeapon_Cooldown>1.25</RangedWeapon_Cooldown>
     </statBases>
     <costList>
-      <Glittermatter_Raw>60</Glittermatter_Raw>
+      <Glittermatter_Raw>180</Glittermatter_Raw>
       <ComponentIndustrial>3</ComponentIndustrial>
     </costList>
     <verbs>

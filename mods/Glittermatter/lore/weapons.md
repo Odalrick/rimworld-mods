@@ -55,9 +55,15 @@ loaded. The repo's `CLAUDE.md` holds the rule.
 
 ### Manufacturing costs
 
-Generally replace the steel price of the vanilla counterpart with glittermatter; Precision and Master can require more
-specialised material. Component cost is unchanged; and of course the work required is _very_ low. If the materials are
-next to the workbench, it is reasonable to make the weapon you need while raiders are attacking the door.
+Generally replace the steel price of the vanilla counterpart with glittermatter. Component cost is unchanged; and of
+course the work required is _very_ low. If the materials are next to the workbench, it is reasonable to make the weapon
+you need while raiders are attacking the door.
+
+A Precision pattern costs twice the glittermatter of the Standard one, and a Master pattern three times. The extra is
+not more material in the weapon. Glittermatter is thousands of different machines, adapted to whatever matter is free
+locally, and the higher patterns need the rarer ones. Using more glittermatter is a kind of sifting: the machines that
+are no use to the pattern are discarded, and only their energy is extracted. Much of the mass that went in is lost as
+dust.
 
 ## The lines
 

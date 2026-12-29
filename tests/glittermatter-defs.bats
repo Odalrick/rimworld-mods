@@ -163,3 +163,19 @@ xp() {
     run xp "count(/Defs/ThingDef[defName=\"$facility\"]/comps/li[@Class=\"CompProperties_Facility\"])" "$BUILDINGS"
     [ "$output" = "1" ]
 }
+
+@test "Precision costs twice the Standard pattern's glittermatter, and Master three times" {
+    # The ratio is the rule; the amounts are balance and free to change. The
+    # patterns are in order in each line file: Standard, Precision, Master.
+    local file checked=0 standard precision master
+    for file in "$WEAPONS"/*Line.xml; do
+        standard=$(xp 'string(/Defs/ThingDef[defName][1]/costList/Glittermatter_Raw)' "$file")
+        precision=$(xp 'string(/Defs/ThingDef[defName][2]/costList/Glittermatter_Raw)' "$file")
+        master=$(xp 'string(/Defs/ThingDef[defName][3]/costList/Glittermatter_Raw)' "$file")
+        [ "$standard" -gt 0 ]
+        [ "$precision" -eq $((standard * 2)) ]
+        [ "$master" -eq $((standard * 3)) ]
+        checked=$((checked + 1))
+    done
+    [ "$checked" -ge 2 ]
+}

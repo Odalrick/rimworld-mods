@@ -28,9 +28,10 @@ Deferred work, with the reason it was deferred. Entries move out of here when th
   `resourcesFractionWhenDeconstructed` lives on `BuildableDef` and `StuffProperties` has no per-stuff equivalent.
   Requires a .NET SDK, which is not installed.
 
-- **Proper Glittermatter art** — the PNGs under `mods/Glittermatter/Common/Textures/` are hand-drawn placeholders. They
-  render, but they are rough and very dark; the resource in particular reads as a near-black lump. Wanted before
-  publishing. Ludeon's own textures are packed in Unity bundles and copyrighted — they must never be committed here.
+- **Proper Glittermatter resource art** — the reactor has its real texture; the resource PNG under
+  `mods/Glittermatter/Common/Textures/` is still the script-made placeholder. It renders, but it is rough and very dark,
+  and reads as a near-black lump. Wanted before publishing. Ludeon's own textures are packed in Unity bundles and
+  copyrighted — they must never be committed here.
 
 - **Matter reactors should eat rubbish** — filth and dropped junk within a short radius collected and destroyed, the way
   the trashcan mods do it. The lore has the machines taking apart anything refined they can reach, and rock only because
@@ -38,12 +39,12 @@ Deferred work, with the reason it was deferred. Entries move out of here when th
   the floor is not a production strategy. No vanilla comp destroys filth, so it needs a custom `ThingComp` and therefore
   a .NET SDK, which is not installed — the same blocker as the deconstruct patch.
 
-- **Where the source art lives** — three generated reference images (reactor, resource, shotgun line) are sitting in
-  `~/downloads` rather than the repo. When one is a keeper it goes in plain git, not LFS: 2.5MB across three files, and
-  git's trouble with binaries is churn rather than size. Deferred because they are drafts — the reactor still wants
-  scaling and darkening — and the rule is to commit the keeper, not the attempts. `art/<mod>/` at the repo root is the
-  intended home, which keeps them out of the mod folder, since that ships to the Workshop, and out of
-  `Common/Textures/`, since the game loads whatever it finds there into memory as a texture.
+- **The remaining source art** — the reactor's source image is in `art/Glittermatter/`; the generated reference images
+  for the resource and the weapon lines are still outside the repo. When one is a keeper it goes in plain git, not LFS:
+  git's trouble with binaries is churn rather than size. Deferred because they are drafts, and the rule is to commit the
+  keeper, not the attempts. `art/<mod>/` at the repo root is the home, which keeps them out of the mod folder, since
+  that ships to the Workshop, and out of `Common/Textures/`, since the game loads whatever it finds there into memory as
+  a texture.
 
 - **Reactor balance** — output rate, power draw and build cost are all first-pass. They want play testing rather than
   arithmetic.

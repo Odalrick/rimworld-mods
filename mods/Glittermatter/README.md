@@ -3,8 +3,8 @@
 A RimWorld mod about what happens when a colony gets hold of the disposable mass-production technology of a civilization
 vastly more advanced than itself.
 
-> **Status: v1 implemented, awaiting in-game verification.** The material and the reactor exist; textures are
-> placeholders. Targets RimWorld 1.6.
+> **Status: v1 implemented, awaiting in-game verification.** The material and the reactor exist; the resource texture is
+> a placeholder. Targets RimWorld 1.6.
 
 ## Elevator pitch
 

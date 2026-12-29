@@ -17,8 +17,9 @@ Rather than leave anyone guessing, here is where:
   from Claude Code.
 - **Code and XML** — written with Claude Code, reviewed by me before it lands.
 - **Art** — generated with image models, then edited by hand. I had meant to draw it myself, and found I do not have the
-  interest to make anything passable. The placeholder PNGs in the repo today are neither drawn nor generated: a script
-  produced them, and they are due to be replaced.
+  interest to make anything passable. The matter reactor is the first generated image in; its source is under `art/`.
+  The glittermatter resource is still a placeholder, neither drawn nor generated: a script produced it, and it is due to
+  be replaced.
 
 Everything here is something I chose to keep, and I'm answerable for it either way.
 

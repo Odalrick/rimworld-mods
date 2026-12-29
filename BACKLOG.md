@@ -41,15 +41,12 @@ Deferred work, with the reason it was deferred. Entries move out of here when th
   them out of the mod folder, since that ships to the Workshop, and out of `Common/Textures/`, since the game loads
   whatever it finds there into memory as a texture.
 
-- **The weapons and the fabricator are stand-ins** — the sniper line (matter sniper rifle, Beamrider, Banshee), the
-  shotgun line (matter shotgun, Thumper, Prayer) and the matter fabricator that makes them have defs so their textures
-  can be judged in game and the weapons made in play, and nothing more. The sniper line, the matter shotgun and the
-  Thumper are decided; `lore/weapons.md` has their numbers. The Prayer copies the matter shotgun's numbers and fires
-  vanilla's shotgun blast with its sounds, although it is a launcher firing explosive nets. The costs are decided: the
-  vanilla weapon's steel as glittermatter for Standard, twice and three times that for Precision and Master, components
-  unchanged. Each takes ten seconds to make. The fabricator's cost is decided; its power draw is the machining table's,
-  and it sits behind glittermatter adaptation, the only research there is. Deferred because the pattern tiers' stats and
-  the research that should gate each design are not designed yet.
+- **The weapons and the fabricator are not gated or sold** — the sniper line (matter sniper rifle, Beamrider, Banshee),
+  the shotgun line (matter shotgun, Thumper, Prayer) and the matter fabricator that makes them. The weapons' numbers and
+  costs are decided, and `lore/weapons.md` has them. What is borrowed: every weapon uses vanilla sounds and vanilla's
+  bullet picture, none has weapon tags or trade tags so no raider or trader carries one, and all of them sit behind
+  glittermatter adaptation, the only research there is. The fabricator's cost is decided; its power draw is the
+  machining table's. Deferred because the research that should gate each design is not designed yet.
 
 - **Redraw the sniper rifles** — their textures are the generated drawings put through the flattening in
   `bin/cut-textures.py`, which removes detail and adds an outline but leaves the thin, realistic proportions. They look

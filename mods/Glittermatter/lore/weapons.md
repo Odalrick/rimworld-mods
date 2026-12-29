@@ -332,19 +332,21 @@ compressed gas charge, which throws a slow projectile with a HESH warhead. The r
 
 ### Prayer
 
-A grenade launcher fed from something like a hopper on top, firing explosive nets. The net tangles the one target it hits, then explodes. Massively complex to get right: an explosive net tangled in the hopper is the obvious failure and the whole engineering problem. But when a scyther is at near-mêlée range, all you
-have is a Prayer.
+A grenade launcher fed from something like a hopper on top, firing explosive nets. The net tangles the one target it
+hits, then explodes. Massively complex to get right: an explosive net tangled in the hopper is the obvious failure and
+the whole engineering problem. But when a scyther is at near-mêlée range, all you have is a Prayer.
 
 ### Numbers
 
-The vanilla row is read from the 1.7.5041 defs. Accuracy is touch, short, medium and long. All four share a range of
-15.9, a warmup of 0.9 seconds and a cooldown of 1.25.
+The vanilla row is read from the 1.7.5041 defs. Accuracy is touch, short, medium and long. All four share a warmup of
+0.9 seconds and a cooldown of 1.25.
 
-| Weapon         | Damage | Against armour | Projectile speed | Accuracy              |
-| -------------- | ------ | -------------- | ---------------- | --------------------- |
-| Pump shotgun   | 18     | Sharp, 14%     | 55               | .80 / .87 / .77 / .64 |
-| Matter shotgun | 18     | Sharp, 35%     | 55               | .88 / .96 / .85 / .70 |
-| Thumper        | 25     | Blunt          | 40               | .80 / .87 / .77 / .64 |
+| Weapon         | Damage | Against armour | Stopping power | Projectile speed | Range | Accuracy                 |
+| -------------- | ------ | -------------- | -------------- | ---------------- | ----- | ------------------------ |
+| Pump shotgun   | 18     | Sharp, 14%     | 3              | 55               | 15.9  | .80 / .87 / .77 / .64    |
+| Matter shotgun | 18     | Sharp, 35%     | 3              | 55               | 15.9  | .88 / .96 / .85 / .70    |
+| Thumper        | 25     | Blunt          | 3.2            | 40               | 15.9  | .80 / .87 / .77 / .64    |
+| Prayer         | 30     | Blunt          | 3.2            | 40               | 12.9  | 1.00 / 1.00 / 1.00 / .86 |
 
 The Thumper keeps the matter shotgun's cycle, hits harder and is slightly less accurate: the pump shotgun's own
 accuracy, without the Good-quality factor. Its damage is blunt, which no vanilla gun deals. Mechanoids carry far less
@@ -356,7 +358,15 @@ Its stopping power is 3.2, against 3 for the pump shotgun and the matter shotgun
 size is no greater than the stopping power, and a centipede's is 3.0: the Thumper staggers a centipede for certain, and
 nothing worse. The next size up is the tunneler's 3.5.
 
-The Prayer has no numbers yet.
+The point of the Prayer is damage. That is why the net is explosive: the net is only the delivery mechanism for the
+damage, as HESH is for the Thumper, so its damage is blunt too. It hits the one target it tangles. The tangle itself is
+a quarter of a second of stun and no more; a net that held its target for seconds was considered and is not what the
+weapon is. Short as it is, well below the cycle time, the interruption is valuable: the target still has to complete whatever it was doing, and a net landing makes it start again. That an interrupted target restarts its aim has not been confirmed in game.
+
+Its accuracy is the pump shotgun's at Masterwork, which reaches the cap inside 25 cells, so within its range the weapon
+does not miss. At 30 damage on the line's cycle that is 14 damage a second, above what vanilla's chain shotgun manages
+once its accuracy is counted and below its raw 18.8. The price is the range, 12.9, the chain shotgun's, and three times
+the glittermatter.
 
 ## Line 8 — Chain shotgun
 

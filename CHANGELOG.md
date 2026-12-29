@@ -23,9 +23,9 @@ that is `0.x`.
   which unlocks building reactors but cannot produce the first one.
 - **Glittermatter**: matter reactors appear in exotic trader stock.
 - **Glittermatter**: the sniper line — matter sniper rifle, Beamrider rifle and
-  Banshee — as textures and stand-in defs on vanilla sniper rifle stats.
+  Banshee — with textures and their own numbers.
 - **Glittermatter**: the shotgun line — matter shotgun, Thumper and Prayer —
-  the same way, on vanilla pump shotgun stats.
+  the same way. The Thumper and the Prayer deal blunt damage.
 - **Glittermatter**: the matter fabricator — a one-tile bench that makes the
   six matter weapons from glittermatter and components in seconds.
 - **Glittermatter**: the matter reactor is a vat — it can be walked past,

@@ -6,9 +6,8 @@
        The matter shotgun is the vanilla pump shotgun at Good quality, which
        is its accuracy times 1.1 and nothing else, firing a slug with more
        armour penetration. The Thumper keeps the matter shotgun's cycle and
-       range and says how where it differs. The Prayer is a stand-in that
-       copies the matter shotgun's accuracy and fires the vanilla shotgun
-       blast, although it is a launcher.
+       range and says how where it differs. The Prayer keeps the same
+       cycle with a shorter range, and says how where it differs.
 
        The cost is the vanilla pump shotgun's with its steel swapped for
        glittermatter for the Standard pattern, twice that glittermatter for
@@ -147,10 +146,12 @@ When a scyther is at near-mêlée range, all you have is a Prayer.</description>
     </weaponClasses>
     <statBases>
       <Mass>3.4</Mass>
-      <AccuracyTouch>0.88</AccuracyTouch>
-      <AccuracyShort>0.96</AccuracyShort>
-      <AccuracyMedium>0.85</AccuracyMedium>
-      <AccuracyLong>0.70</AccuracyLong>
+      <!-- Masterwork: the vanilla pump shotgun's accuracy times 1.35, capped
+           at 1. Within its range the weapon itself does not miss. -->
+      <AccuracyTouch>1.00</AccuracyTouch>
+      <AccuracyShort>1.00</AccuracyShort>
+      <AccuracyMedium>1.00</AccuracyMedium>
+      <AccuracyLong>0.86</AccuracyLong>
       <RangedWeapon_Cooldown>1.25</RangedWeapon_Cooldown>
     </statBases>
     <costList>
@@ -161,11 +162,13 @@ When a scyther is at near-mêlée range, all you have is a Prayer.</description>
       <li>
         <verbClass>Verb_Shoot</verbClass>
         <hasStandardCommand>true</hasStandardCommand>
-        <defaultProjectile>Bullet_Shotgun</defaultProjectile>
+        <defaultProjectile>Glittermatter_Bullet_Prayer</defaultProjectile>
         <warmupTime>0.9</warmupTime>
-        <range>15.9</range>
-        <soundCast>Shot_Shotgun</soundCast>
-        <soundCastTail>GunTail_Heavy</soundCastTail>
+        <!-- The chain shotgun's range, three cells short of the rest of the
+             line: the reach is part of what the damage costs. -->
+        <range>12.9</range>
+        <soundCast>Shot_IncendiaryLauncher</soundCast>
+        <soundCastTail>GunTail_Medium</soundCastTail>
         <muzzleFlashScale>9</muzzleFlashScale>
       </li>
     </verbs>

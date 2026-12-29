@@ -193,3 +193,15 @@ xp() {
     done < <(grep -rho '<defaultProjectile>Glittermatter_[^<]*' "$WEAPONS" | sed 's/<defaultProjectile>//' | sort -u)
     [ "$checked" -ge 1 ]
 }
+
+@test "an extra damage with the mod's prefix is a damage def this mod defines" {
+    # A projectile whose extra damage names a def that does not exist is valid
+    # XML, and the hit then does only its main damage.
+    local damage checked=0
+    while read -r damage; do
+        run bash -c "grep -rl '<defName>$damage</defName>' '$DEFS/DamageDefs' | wc -l"
+        [ "$output" = "1" ]
+        checked=$((checked + 1))
+    done < <(xmllint --xpath '//extraDamages/li/def/text()' "$WEAPONS"/*.xml 2>/dev/null | grep '^Glittermatter_' | sort -u)
+    [ "$checked" -ge 1 ]
+}

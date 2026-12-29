@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <!-- The Prayer's net wrapping its target. A stun of fixed length, fifteen
+       ticks, whatever amount it is dealt with; it harms nothing by itself. -->
+  <DamageDef ParentName="StunBase">
+    <defName>Glittermatter_Tangle</defName>
+    <label>tangle</label>
+    <workerClass>DamageWorker_Stun</workerClass>
+    <externalViolence>true</externalViolence>
+    <deathMessage>{0} has been tangled to death.</deathMessage>
+    <defaultDamage>1</defaultDamage>
+    <combatLogRules>Damage_Stun</combatLogRules>
+    <causeStun>true</causeStun>
+    <constantStunDurationTicks>15</constantStunDurationTicks>
+  </DamageDef>
+
+</Defs>

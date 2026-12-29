@@ -61,4 +61,30 @@
     </projectile>
   </ThingDef>
 
+  <!-- An explosive net. The damage is the point: the net is how it is
+       delivered, as HESH is for the Thumper, so it is blunt and hits the one
+       target. The extra damage is the tangle, a quarter of a second of stun.
+       No vanilla projectile def carries extraDamages; Odyssey's EMP rounds
+       weapon trait adds one to bullets, which is the evidence it applies. -->
+  <ThingDef ParentName="BaseBullet">
+    <defName>Glittermatter_Bullet_Prayer</defName>
+    <label>explosive net</label>
+    <graphicData>
+      <texPath>Things/Projectile/Bullet_Big</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+    <projectile>
+      <damageDef>Blunt</damageDef>
+      <damageAmountBase>30</damageAmountBase>
+      <stoppingPower>3.2</stoppingPower>
+      <speed>40</speed>
+      <extraDamages>
+        <li>
+          <def>Glittermatter_Tangle</def>
+          <amount>1</amount>
+        </li>
+      </extraDamages>
+    </projectile>
+  </ThingDef>
+
 </Defs>

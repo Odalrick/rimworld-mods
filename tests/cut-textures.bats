@@ -11,7 +11,8 @@ teardown() {
 }
 
 # Draw a fixture: an opaque grey bar of the given size, off-centre on a larger
-# canvas whose transparent pixels all carry a hidden bright colour.
+# canvas whose transparent pixels all carry a hidden bright colour. The bar has
+# a transparent notch in it, so that some of that hidden colour survives a crop.
 bar() {
     python3 -I - "$1" "$2" "$3" <<'EOF'
 import sys
@@ -20,6 +21,7 @@ from PIL import Image
 path, width, height = sys.argv[1], int(sys.argv[2]), int(sys.argv[3])
 image = Image.new("RGBA", (width + 90, height + 70), (250, 40, 200, 0))
 image.paste((120, 120, 120, 255), (30, 20, 30 + width, 20 + height))
+image.paste((250, 40, 200, 0), (30 + width // 2, 20, 40 + width // 2, 30))
 image.save(path)
 EOF
 }
@@ -39,6 +41,7 @@ print("opaque_width", box[2] - box[0])
 print("opaque_height", box[3] - box[1])
 print("hidden_colour_pixels", hidden)
 print("colours", len(set(image.convert("RGB").getdata())))
+print("darkest_visible", min(min(red, green, blue) for red, green, blue, opacity in image.getdata() if opacity >= 64))
 EOF
 }
 
@@ -69,7 +72,9 @@ fact() {
     [ "$(fact "$FIXTURE/out/bar.png" size)" = "64 64" ]
     # The bar fills 94 % of the canvas: 60 of 64 pixels.
     [ "$(fact "$FIXTURE/out/bar.png" opaque_width)" = "60" ]
-    [ "$(fact "$FIXTURE/out/bar.png" hidden_colour_pixels)" = "0" ]
+    # A half-transparent edge pixel is still the bar's grey, 120. Scaling
+    # without premultiplying the alpha mixes in the transparent black.
+    [ "$(fact "$FIXTURE/out/bar.png" darkest_visible)" -ge 110 ]
 }
 
 @test "sources cut in one call keep their relative sizes" {

@@ -585,10 +585,20 @@ above 1.
 | Sniper rifle        | 25     | 3.5        | 1.5          | 44.9  | .50 / .70 / .88 / .90   |                  |
 | Matter sniper rifle | 25     | 3.5        | 1.5          | 44.9  | .55 / .77 / .97 / .99   |                  |
 | Beamrider rifle     | 25     | 1.5        | 3.5          | 44.9  | .60 / .84 / 1.00 / 1.00 | +4               |
+| Banshee             | 31     | 3.5        | 1.5          | 44.9  | .68 / .95 / 1.00 / 1.00 | +6               |
 
 The matter sniper rifle is the vanilla rifle at Good quality. The Beamrider's accuracy is the vanilla rifle's at
 Excellent, which is all the cap leaves room for, so the rest of its tier is the bonus to the shooter: four points of
-shooting accuracy, where Royalty's gunlink gives three. The Banshee has no numbers yet.
+shooting accuracy, where Royalty's gunlink gives three.
+
+The Banshee is the vanilla rifle at Masterwork: accuracy times 1.35, and damage and armour penetration times 1.25. Its
+round guides itself, so its bonus to the shooter is six. It cannot fire at anything within 12.9 cells, just past the
+short accuracy band.
+
+Its range is the sniper rifle's and no more, deliberately. The longest turrets — the uranium slug turret, the
+mini-slugger, and the auto charge and auto inferno turrets of a mech cluster — reach 45.9, one cell further than any
+sniper rifle, so they can always shoot back. Letting the Banshee outrange them would make it more powerful than
+intended: it already hits easily and has the damage, and does not need the range too.
 
 ## Out of scope
 

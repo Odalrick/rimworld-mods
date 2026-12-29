@@ -4,10 +4,9 @@
   <!-- Line 12, the sniper niche: Standard, Precision and Master pattern.
 
        The matter sniper rifle is the vanilla sniper rifle at Good quality,
-       which is its accuracy times 1.1 and nothing else. The Beamrider is
-       decided too, and says how where it differs. The Banshee is a stand-in
-       that copies the matter sniper rifle; its minimum range is a first guess.
-       All three fire the vanilla bullet with the vanilla sounds.
+       which is its accuracy times 1.1 and nothing else. The Beamrider and the
+       Banshee say how where they differ from it. All three use the vanilla
+       sniper rifle's sounds.
 
        The cost is the vanilla sniper rifle's with its steel swapped for
        glittermatter for the Standard pattern, twice that glittermatter for
@@ -161,12 +160,20 @@ It started out as Probability Evaluating Neural Intelligence Subcritical Electro
     </weaponClasses>
     <statBases>
       <Mass>4</Mass>
-      <AccuracyTouch>0.55</AccuracyTouch>
-      <AccuracyShort>0.77</AccuracyShort>
-      <AccuracyMedium>0.97</AccuracyMedium>
-      <AccuracyLong>0.99</AccuracyLong>
+      <!-- Masterwork: the vanilla sniper rifle's accuracy times 1.35, capped
+           at 1. The touch figure is never used, being inside the minimum
+           range. -->
+      <AccuracyTouch>0.68</AccuracyTouch>
+      <AccuracyShort>0.95</AccuracyShort>
+      <AccuracyMedium>1.00</AccuracyMedium>
+      <AccuracyLong>1.00</AccuracyLong>
       <RangedWeapon_Cooldown>1.5</RangedWeapon_Cooldown>
     </statBases>
+    <!-- The round flies itself, so the shooter counts for less still than
+         with the Beamrider's +4. -->
+    <equippedStatOffsets>
+      <ShootingAccuracyPawn>6</ShootingAccuracyPawn>
+    </equippedStatOffsets>
     <costList>
       <Glittermatter_Raw>180</Glittermatter_Raw>
       <ComponentIndustrial>8</ComponentIndustrial>
@@ -175,9 +182,13 @@ It started out as Probability Evaluating Neural Intelligence Subcritical Electro
       <li>
         <verbClass>Verb_Shoot</verbClass>
         <hasStandardCommand>true</hasStandardCommand>
-        <defaultProjectile>Bullet_SniperRifle</defaultProjectile>
+        <defaultProjectile>Glittermatter_Bullet_Banshee</defaultProjectile>
         <warmupTime>3.5</warmupTime>
-        <minRange>8.9</minRange>
+        <!-- Past the 12 cells of the short accuracy band: no use against
+             anything a shotgun can reach. -->
+        <minRange>12.9</minRange>
+        <!-- The sniper rifle's range on purpose. One more cell would match
+             the 45.9 of the longest turrets, and two would outrange them. -->
         <range>44.9</range>
         <soundCast>Shot_SniperRifle</soundCast>
         <soundCastTail>GunTail_Heavy</soundCastTail>

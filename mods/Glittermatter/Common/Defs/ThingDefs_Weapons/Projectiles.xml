@@ -21,4 +21,22 @@
     </projectile>
   </ThingDef>
 
+  <!-- The sniper rifle's bullet at Masterwork: damage times 1.25. No armour
+       penetration is set, as none is on vanilla's bullet, so the game derives
+       it from the damage and it rises with it. The picture is vanilla's. -->
+  <ThingDef ParentName="BaseBullet">
+    <defName>Glittermatter_Bullet_Banshee</defName>
+    <label>banshee round</label>
+    <graphicData>
+      <texPath>Things/Projectile/Bullet_Big</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+    <projectile>
+      <damageDef>Bullet</damageDef>
+      <damageAmountBase>31</damageAmountBase>
+      <stoppingPower>1.5</stoppingPower>
+      <speed>100</speed>
+    </projectile>
+  </ThingDef>
+
 </Defs>

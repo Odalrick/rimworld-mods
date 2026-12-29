@@ -25,8 +25,8 @@ covers why they are separate ThingDefs with no `CompQuality`.
 | **Master**    | **About Masterwork**                 | Technology substitutes for exceptional craftsmanship                  |
 
 Standard is Good, one step above Normal. In vanilla a Good ranged weapon is a Normal one with its accuracy multiplied by
-1.1, and its damage and armour penetration untouched; those do not move until Masterwork. A slight accuracy boost is what
-makes sense for this tier.
+1.1, and its damage and armour penetration untouched; those do not move until Masterwork. A slight accuracy boost is
+what makes sense for this tier.
 
 This is however more of a power budget, quality is very standard in what it affects; matter weapons distribute that
 power to get at the niche more directly. And there are a few weapons that are underpowered, "unusable" at the standard

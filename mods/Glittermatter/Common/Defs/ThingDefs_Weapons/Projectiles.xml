@@ -39,4 +39,23 @@
     </projectile>
   </ThingDef>
 
+  <!-- A HESH round: one target, blunt damage, which is checked against blunt
+       armour where every vanilla gun is checked against sharp. Slow, at the
+       speed of vanilla's launchers. No armour penetration is set, so the game
+       derives it from the damage. The picture is vanilla's. -->
+  <ThingDef ParentName="BaseBullet">
+    <defName>Glittermatter_Bullet_Thumper</defName>
+    <label>thumper round</label>
+    <graphicData>
+      <texPath>Things/Projectile/Bullet_Big</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+    <projectile>
+      <damageDef>Blunt</damageDef>
+      <damageAmountBase>25</damageAmountBase>
+      <stoppingPower>3</stoppingPower>
+      <speed>40</speed>
+    </projectile>
+  </ThingDef>
+
 </Defs>

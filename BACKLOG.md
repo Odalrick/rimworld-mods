@@ -43,9 +43,7 @@ Deferred work, with the reason it was deferred. Entries move out of here when th
 
 - **The weapons and the fabricator are stand-ins** — the sniper line (matter sniper rifle, Beamrider, Banshee), the
   shotgun line (matter shotgun, Thumper, Prayer) and the matter fabricator that makes them have defs so their textures
-  can be judged in game and the weapons made in play, and nothing more. The sniper line and the matter shotgun are
-  decided; `lore/weapons.md` has their numbers. The Thumper and the Prayer copy the matter shotgun's numbers and fire
-  vanilla's shotgun blast with its sounds, although both are launchers. The costs are decided: the vanilla weapon's
+  can be judged in game and the weapons made in play, and nothing more. The sniper line, the matter shotgun and the Thumper are decided; `lore/weapons.md` has their numbers. The Prayer copies the matter shotgun's numbers and fires vanilla's shotgun blast with its sounds, although it is a launcher firing explosive nets. The costs are decided: the vanilla weapon's
   steel as glittermatter for Standard, twice and three times that for Precision and Master, components unchanged. Each
   takes ten seconds to make. The fabricator's cost is decided; its power draw is the machining table's, and it sits
   behind glittermatter adaptation, the only research there is. Deferred because the pattern tiers' stats and the

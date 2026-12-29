@@ -3,11 +3,12 @@
 
   <!-- Line 7, the shotgun niche: Standard, Precision and Master pattern.
 
-       The matter shotgun is decided: the vanilla pump shotgun at Good
-       quality, which is its accuracy times 1.1 and nothing else, firing a slug
-       with more armour penetration. The Thumper and the Prayer are stand-ins
-       that copy its accuracy, so that neither is worse than the pattern below
-       it, and fire the vanilla shotgun blast although both are launchers.
+       The matter shotgun is the vanilla pump shotgun at Good quality, which
+       is its accuracy times 1.1 and nothing else, firing a slug with more
+       armour penetration. The Thumper keeps the matter shotgun's cycle and
+       range and says how where it differs. The Prayer is a stand-in that
+       copies the matter shotgun's accuracy and fires the vanilla shotgun
+       blast, although it is a launcher.
 
        The cost is the vanilla pump shotgun's with its steel swapped for
        glittermatter for the Standard pattern, twice that glittermatter for
@@ -85,10 +86,12 @@
     </weaponClasses>
     <statBases>
       <Mass>3.4</Mass>
-      <AccuracyTouch>0.88</AccuracyTouch>
-      <AccuracyShort>0.96</AccuracyShort>
-      <AccuracyMedium>0.85</AccuracyMedium>
-      <AccuracyLong>0.70</AccuracyLong>
+      <!-- Slightly worse than the matter shotgun: the vanilla pump
+           shotgun's accuracy, without the Good-quality factor. -->
+      <AccuracyTouch>0.80</AccuracyTouch>
+      <AccuracyShort>0.87</AccuracyShort>
+      <AccuracyMedium>0.77</AccuracyMedium>
+      <AccuracyLong>0.64</AccuracyLong>
       <RangedWeapon_Cooldown>1.25</RangedWeapon_Cooldown>
     </statBases>
     <costList>
@@ -99,11 +102,11 @@
       <li>
         <verbClass>Verb_Shoot</verbClass>
         <hasStandardCommand>true</hasStandardCommand>
-        <defaultProjectile>Bullet_Shotgun</defaultProjectile>
+        <defaultProjectile>Glittermatter_Bullet_Thumper</defaultProjectile>
         <warmupTime>0.9</warmupTime>
         <range>15.9</range>
-        <soundCast>Shot_Shotgun</soundCast>
-        <soundCastTail>GunTail_Heavy</soundCastTail>
+        <soundCast>Shot_IncendiaryLauncher</soundCast>
+        <soundCastTail>GunTail_Medium</soundCastTail>
         <muzzleFlashScale>9</muzzleFlashScale>
       </li>
     </verbs>

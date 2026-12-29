@@ -86,9 +86,9 @@ def cut(contents: list[Image.Image], pixels: int) -> list[Image.Image]:
     for content in contents:
         canvas = Image.new("RGBA", (side, side), (0, 0, 0, 0))
         canvas.paste(content, ((side - content.width) // 2, (side - content.height) // 2))
-        # Scaled with the alpha premultiplied, so that the colour of
-        # transparent pixels does not bleed into the edge.
-        textures.append(canvas.convert("RGBa").resize((pixels, pixels), Image.Resampling.LANCZOS).convert("RGBA"))
+        # Pillow premultiplies the alpha itself when it scales an RGBA image,
+        # so the colour of transparent pixels does not bleed into the edge.
+        textures.append(canvas.resize((pixels, pixels), Image.Resampling.LANCZOS))
     return textures
 
 

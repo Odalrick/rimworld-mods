@@ -47,5 +47,10 @@ Deferred work, with the reason it was deferred. Entries move out of here when th
   tags or trade tags, so the dev-mode spawner is the only source. Deferred because the pattern tiers' stats are not
   designed yet and the Matter Fabricator that would make them does not exist.
 
+- **Redraw the sniper rifles** — their textures are the generated drawings put through the flattening in
+  `bin/cut-textures.py`, which removes detail and adds an outline but leaves the thin, realistic proportions. They look
+  acceptable in game and no better. The fix is manual: thicker barrels and bodies, fewer and larger parts. Deferred
+  because the flattened versions are good enough to keep working with.
+
 - **Reactor balance** — output rate, power draw and build cost are all first-pass. They want play testing rather than
   arithmetic.

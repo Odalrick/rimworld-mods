@@ -33,15 +33,16 @@ import sys
 from PIL import Image
 
 image = Image.open(sys.argv[1]).convert("RGBA")
-alpha = image.getchannel("A")
-box = alpha.point(lambda value: 255 if value >= 128 else 0).getbbox()
-hidden = sum(1 for red, green, blue, opacity in image.getdata() if opacity == 0 and (red, green, blue) != (0, 0, 0))
+data = image.tobytes()
+pixels = [tuple(data[index:index + 4]) for index in range(0, len(data), 4)]
+box = image.getchannel("A").point([255 if value >= 128 else 0 for value in range(256)]).getbbox()
+hidden = sum(1 for red, green, blue, opacity in pixels if opacity == 0 and (red, green, blue) != (0, 0, 0))
 print("size", *image.size)
 print("opaque_width", box[2] - box[0])
 print("opaque_height", box[3] - box[1])
 print("hidden_colour_pixels", hidden)
-print("colours", len(set(image.convert("RGB").getdata())))
-print("darkest_visible", min(min(red, green, blue) for red, green, blue, opacity in image.getdata() if opacity >= 64))
+print("colours", len({pixel[:3] for pixel in pixels}))
+print("darkest_visible", min(min(pixel[:3]) for pixel in pixels if pixel[3] >= 64))
 EOF
 }
 

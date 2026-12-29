@@ -29,12 +29,15 @@ make test     # run the bats tests
 make link     # symlink every mod into RimWorld's Mods/ directory
 ```
 
+`bin/cut-textures.py` turns the source images under `art/` into textures; `art/README.md` is the recipe, including when
+a generated image needs flattening before it sits beside vanilla's art.
+
 `RIMWORLD_DIR` overrides the install location; it defaults to
 `${XDG_DATA_HOME:-$HOME/.local/share}/Steam/steamapps/common/RimWorld`. The default is defined in `bin/link-mods.sh` and
 nowhere else.
 
 The game's log — the only place mod load errors appear — is at
-`~/.config/unity3d/Ludeon Studios/RimWorld by Ludeon Studios/Player.log`.
+`~/.config/unity3d/Ludeon Studios/RimWorld by Ludeon Studios/Logs/Player.log` as of 1.7; 1.6 wrote it one directory up.
 
 ## Load folders
 
@@ -102,13 +105,15 @@ confirm the failure.
 This repo is worked on from more than one computer and the machines differ, so check rather than assume:
 
 ```sh
-for t in xmllint bats direnv pandoc mono; do command -v "$t" >/dev/null || echo "missing: $t"; done
+for t in xmllint bats python3 direnv pandoc mono; do command -v "$t" >/dev/null || echo "missing: $t"; done
+python3 -c 'import PIL' || echo "missing: Pillow"
 ```
 
-`xmllint` and `bats` are what `make check` and `make test` need; nothing else is required to work on the mod. `direnv`
-reads `.envrc`. `pandoc` is for prose that arrives in some other markup. `mono` supplies `monodis`, which is the only
-way to disassemble `Assembly-CSharp.dll` here — without it, an engine claim can still be checked with `strings -e l`
-against the assembly, which reads literals but not logic. Homebrew has all of them where they are missing.
+`xmllint` and `bats` are what `make check` and `make test` need, and `make test` also needs `python3` with Pillow for
+the `bin/cut-textures.py` tests; nothing else is required to work on the mod. `direnv` reads `.envrc`. `pandoc` is for
+prose that arrives in some other markup. `mono` supplies `monodis`, which is the only way to disassemble
+`Assembly-CSharp.dll` here — without it, an engine claim can still be checked with `strings -e l` against the assembly,
+which reads literals but not logic. Homebrew has all of them where they are missing.
 
 There is **no .NET SDK** on any machine so far, which is fine — the current mod is XML-only and compiles nothing. C# and
 Harmony require installing an SDK first and get their own spec.

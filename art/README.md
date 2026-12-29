@@ -1,0 +1,60 @@
+# Source art
+
+The images the mods' textures are cut from, one directory per mod. They are generated with image models and edited by
+hand; the root `README.md` says so under "AI use". The game never sees this directory: it is outside every mod folder,
+so nothing here ships to the Workshop or is loaded as a texture.
+
+What is committed is the keeper, cleaned, and not the attempts. The untouched originals are kept outside the repo.
+
+## The recipe
+
+`bin/cut-textures.py` does every step, and its docstring and constants are the reference for what each one does and with
+which numbers. It needs Python with Pillow.
+
+A new image goes through `clean` on its way in. That crops it to the drawing and blanks the colour stored under fully
+transparent pixels: an export from a larger sheet can carry the rest of the sheet there, invisible, at seven times the
+file size.
+
+```sh
+bin/cut-textures.py clean ~/Pictures/export.png art/Glittermatter/thing.png
+```
+
+A texture is then cut from the cleaned source with `plain` or `flattened`. Sources named in one call share a canvas
+size, so things drawn at one scale keep their relative sizes. Name them in separate calls and each fills its own canvas.
+
+`plain` only places and scales. It suits a drawing that already looks like the game's art, which the reactor and the
+resource do.
+
+`flattened` is for a drawing with too much fine detail, which is what the image models produce for weapons: realistic
+proportions, a hairline outline, and a speck of contrast for every scope ring and rail slot. Beside vanilla's chunky,
+flat-shaded weapons that reads as noise. Flattening removes the small detail, cuts each image to a handful of colours
+and adds a heavy dark outline around the silhouette. It is a stopgap. It cannot thicken a barrel or reduce the number of
+parts, so the real fix for such an image is to redraw it by hand, and a flattened texture is one that is still waiting
+for that.
+
+How large a thing draws in game is set by `drawSize` in its def, not by the cut, so it can be tuned without touching the
+texture.
+
+## How the current textures were made
+
+The matter reactor:
+
+```sh
+bin/cut-textures.py plain 256 \
+    art/Glittermatter/matter-reactor.png \
+    mods/Glittermatter/Common/Textures/Glittermatter/Things/Building/MatterReactor.png
+```
+
+The three sniper rifles, together so that they keep their relative lengths:
+
+```sh
+weapons=mods/Glittermatter/Common/Textures/Glittermatter/Things/Item/Equipment/WeaponRanged
+bin/cut-textures.py flattened 128 \
+    art/Glittermatter/matter-sniper-rifle.png "$weapons/MatterSniperRifle.png" \
+    art/Glittermatter/beamrider.png "$weapons/Beamrider.png" \
+    art/Glittermatter/banshee.png "$weapons/Banshee.png"
+```
+
+The glittermatter resource is the exception. `glittermatter-blocks.png` holds all three stack sizes in one image, and
+the script does not split a sheet: the three were cut apart by hand at the transparent gaps between them, placed on one
+shared canvas size and scaled to 128 pixels as `plain` would.

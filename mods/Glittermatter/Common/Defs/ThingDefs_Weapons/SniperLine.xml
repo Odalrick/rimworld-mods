@@ -3,10 +3,10 @@
 
   <!-- Line 12, the sniper niche: Standard, Precision and Master pattern.
 
-       The matter sniper rifle is decided: the vanilla sniper rifle at Good
-       quality, which is its accuracy times 1.1 and nothing else. The Beamrider
-       and the Banshee are stand-ins that copy it, so that neither is worse
-       than the pattern below it; the Banshee's minimum range is a first guess.
+       The matter sniper rifle is the vanilla sniper rifle at Good quality,
+       which is its accuracy times 1.1 and nothing else. The Beamrider is
+       decided too, and says how where it differs. The Banshee is a stand-in
+       that copies the matter sniper rifle; its minimum range is a first guess.
        All three fire the vanilla bullet with the vanilla sounds.
 
        The cost is the vanilla sniper rifle's with its steel swapped for
@@ -89,12 +89,21 @@
     </weaponClasses>
     <statBases>
       <Mass>4</Mass>
-      <AccuracyTouch>0.55</AccuracyTouch>
-      <AccuracyShort>0.77</AccuracyShort>
-      <AccuracyMedium>0.97</AccuracyMedium>
-      <AccuracyLong>0.99</AccuracyLong>
-      <RangedWeapon_Cooldown>1.5</RangedWeapon_Cooldown>
+      <!-- Excellent: the vanilla sniper rifle's accuracy times 1.2, which
+           reaches the cap at medium and long range. -->
+      <AccuracyTouch>0.60</AccuracyTouch>
+      <AccuracyShort>0.84</AccuracyShort>
+      <AccuracyMedium>1.00</AccuracyMedium>
+      <AccuracyLong>1.00</AccuracyLong>
+      <!-- Fire first, then aim: two of the sniper rifle's 3.5 seconds of
+           warmup are spent after the shot. The cycle is still five seconds. -->
+      <RangedWeapon_Cooldown>3.5</RangedWeapon_Cooldown>
     </statBases>
+    <!-- The rifle steers the round, so it is the shooter it improves. The
+         weapon's own accuracy has nowhere left to go. -->
+    <equippedStatOffsets>
+      <ShootingAccuracyPawn>4</ShootingAccuracyPawn>
+    </equippedStatOffsets>
     <costList>
       <Glittermatter_Raw>120</Glittermatter_Raw>
       <ComponentIndustrial>8</ComponentIndustrial>
@@ -104,7 +113,7 @@
         <verbClass>Verb_Shoot</verbClass>
         <hasStandardCommand>true</hasStandardCommand>
         <defaultProjectile>Bullet_SniperRifle</defaultProjectile>
-        <warmupTime>3.5</warmupTime>
+        <warmupTime>1.5</warmupTime>
         <range>44.9</range>
         <soundCast>Shot_SniperRifle</soundCast>
         <soundCastTail>GunTail_Heavy</soundCastTail>

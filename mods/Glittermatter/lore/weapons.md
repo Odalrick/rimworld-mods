@@ -547,6 +547,14 @@ The rifle fires a laser at its own projectile. Selective heating or ablation ste
 weapon's electronics track both projectile and target. The shooter still aims at the target; the correction system makes
 that difficult long-range shot substantially less difficult.
 
+The shooter fires first and aims afterwards. Most of the time a sniper rifle spends lining up the shot, the Beamrider
+spends after the trigger is pulled, holding the laser on the round while it flies. The whole cycle is as long as any
+sniper rifle's; the shot simply leaves at the start of it.
+
+The correction is to the shooter's aim, so it is the shooter the rifle improves. A sniper rifle is already about as
+accurate as a rifle can be at the ranges it is used at, and the Beamrider's advantage is that a mediocre shot lands too.
+Cover and weather count against it as against any rifle, and for the Beamrider that is as it should be.
+
 ### Banshee
 
 An evolution of gyrojet technology. Every round is a small rocket carrying its own guidance package: the rifle points,
@@ -566,6 +574,21 @@ In the description somewhere:
 
 > It started out as Probability Evaluating Neural Intelligence Subcritical Electro Navigating Vehicle; but that was
 > aborted as engineering limitations prohibited use of a technology beginning with "Y".
+
+### Numbers
+
+The vanilla row is read from the 1.7.5041 defs. Accuracy is touch, short, medium and long, and no weapon's accuracy goes
+above 1.
+
+| Weapon              | Damage | Warmup (s) | Cooldown (s) | Range | Accuracy                | Shooter accuracy |
+| ------------------- | ------ | ---------- | ------------ | ----- | ----------------------- | ---------------- |
+| Sniper rifle        | 25     | 3.5        | 1.5          | 44.9  | .50 / .70 / .88 / .90   |                  |
+| Matter sniper rifle | 25     | 3.5        | 1.5          | 44.9  | .55 / .77 / .97 / .99   |                  |
+| Beamrider rifle     | 25     | 1.5        | 3.5          | 44.9  | .60 / .84 / 1.00 / 1.00 | +4               |
+
+The matter sniper rifle is the vanilla rifle at Good quality. The Beamrider's accuracy is the vanilla rifle's at
+Excellent, which is all the cap leaves room for, so the rest of its tier is the bonus to the shooter: four points of
+shooting accuracy, where Royalty's gunlink gives three. The Banshee has no numbers yet.
 
 ## Out of scope
 

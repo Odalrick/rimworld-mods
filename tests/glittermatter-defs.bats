@@ -173,7 +173,7 @@ xp() {
     [ "$output" = "1" ]
 }
 
-@test "Precision costs twice the Standard pattern's glittermatter, and Master three times" {
+@test "Precision costs twice the Standard pattern's glittermatter or a specialised material, and Master three times" {
     # The ratio is the rule; the amounts are balance and free to change. The
     # patterns are in order in each line file: Standard, Precision, Master.
     local file checked=0 standard precision master
@@ -182,7 +182,13 @@ xp() {
         precision=$(xp 'string(/Defs/ThingDef[defName][2]/costList/Glittermatter_Raw)' "$file")
         master=$(xp 'string(/Defs/ThingDef[defName][3]/costList/Glittermatter_Raw)' "$file")
         [ "$standard" -gt 0 ]
-        [ "$precision" -eq $((standard * 2)) ]
+        # The default is twice the glittermatter. The other option is the
+        # same glittermatter and a specialised material the Standard lacks.
+        if [ "$precision" -ne $((standard * 2)) ]; then
+            [ "$precision" -eq "$standard" ]
+            run xp 'count(/Defs/ThingDef[defName][2]/costList/*[not(name() = name(/Defs/ThingDef[defName][1]/costList/*))])' "$file"
+            [ "$output" -ge 1 ]
+        fi
         # A line without a Master pattern has no third def.
         if [ -n "$master" ]; then
             [ "$master" -eq $((standard * 3)) ]

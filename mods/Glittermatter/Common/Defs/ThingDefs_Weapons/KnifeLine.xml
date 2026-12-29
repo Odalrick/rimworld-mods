@@ -10,8 +10,10 @@
        multiplies sharp damage by 1.1, blunt damage by 0.9, cooldown by 0.8
        and hit points by 2.8.
 
-       The cost is the vanilla knife's 30 of its stuff as glittermatter for the
-       Standard pattern, and twice that for Precision. Neither has weapon tags
+       The cost is the vanilla knife's 30 of its stuff as glittermatter. The
+       Plasedge costs the same and 6 plasteel besides, where a Precision
+       pattern would by default cost twice the glittermatter: it is literally
+       the same knife with only its edge in plasteel. Neither has weapon tags
        or trade tags, so no raider or trader carries one. -->
 
   <!-- A Good steel knife: handle 9, blade 12 and point 13, each times 1.1. -->
@@ -80,7 +82,8 @@
       <MaxHitPoints>280</MaxHitPoints>
     </statBases>
     <costList>
-      <Glittermatter_Raw>60</Glittermatter_Raw>
+      <Glittermatter_Raw>30</Glittermatter_Raw>
+      <Plasteel>6</Plasteel>
     </costList>
     <equippedAngleOffset>-65</equippedAngleOffset>
     <tools>

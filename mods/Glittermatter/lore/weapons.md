@@ -327,6 +327,9 @@ slug at 35%, the charge rifle's figure, where the pump shotgun's blast is 14%.
 Officially a HESH launcher. Closer to an M79, built around short-range HESH. Not a shotgun any more — the line is named
 for where it started, not for what it holds.
 
+The weapon itself is simple and fairly easy to use: a breech-loader. The rounds are the funny bits. Each carries its own
+compressed gas charge, which throws a slow projectile with a HESH warhead. The round does the work, not the weapon.
+
 ### Prayer
 
 A revolver grenade launcher firing explosive nets. Massively complex to get right: an explosive net tangled in the

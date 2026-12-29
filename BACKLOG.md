@@ -67,8 +67,7 @@ Deferred work, with the reason it was deferred. Entries move out of here when th
   hide stored things, so it can be done in code. Deferred because it does not bother anyone yet.
 
 - **The Banshee's scream** — its round should be heard all the way in, long before it arrives. It uses the sniper
-  rifle's sounds and vanilla's bullet picture. No vanilla gun projectile carries a flight sound to copy, so this needs a
-  sound def and probably an audio file. Deferred until the weapon's numbers have been played with.
+  rifle's sounds and vanilla's bullet picture. No vanilla gun's projectile carries a flight sound, but the mortar shell does (`MortarRound_Ambient`, and `MortarRound_PreImpact` before it lands), so those can be tried before making an audio file. Deferred until the weapon's numbers have been played with.
 
 - **Reactor balance** — output rate, power draw and build cost are all first-pass. They want play testing rather than
   arithmetic.

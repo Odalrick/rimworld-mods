@@ -35,19 +35,20 @@ Deferred work, with the reason it was deferred. Entries move out of here when th
   a .NET SDK, which is not installed — the same blocker as the deconstruct patch.
 
 - **The remaining source art** — the source image for everything that has a texture is in `art/Glittermatter/`; the
-  generated reference sheets for the weapon lines not yet drawn are still outside the repo. The LMG line has textures
-  and no defs yet, so nothing draws it. When one is a keeper it goes in plain git, not LFS: git's trouble with binaries
-  is churn rather than size. Deferred because they are drafts, and the rule is to commit the keeper, not the attempts.
-  `art/<mod>/` at the repo root is the home, which keeps them out of the mod folder, since that ships to the Workshop,
-  and out of `Common/Textures/`, since the game loads whatever it finds there into memory as a texture.
+  generated reference sheets for the weapon lines not yet drawn are still outside the repo. When one is a keeper it goes
+  in plain git, not LFS: git's trouble with binaries is churn rather than size. Deferred because they are drafts, and
+  the rule is to commit the keeper, not the attempts. `art/<mod>/` at the repo root is the home, which keeps them out of
+  the mod folder, since that ships to the Workshop, and out of `Common/Textures/`, since the game loads whatever it
+  finds there into memory as a texture.
 
 - **The weapons and the fabricator are not gated or sold** — the sniper line (matter sniper rifle, Beamrider, Banshee),
   the shotgun line (matter shotgun, Thumper, Prayer), the knife line (matter knife, Plasedge), the assault rifle line
-  (matter assault rifle, LP assault rifle, Terminal Warrant) and the matter fabricator that makes them. The weapons'
-  numbers and costs are decided, and `lore/weapons.md` has them. What is borrowed: every weapon uses vanilla sounds and
-  vanilla's bullet picture, none has weapon tags or trade tags so no raider or trader carries one, and all of them sit
-  behind glittermatter adaptation, the only research there is. The fabricator's cost is decided; its power draw is the
-  machining table's. Deferred because the research that should gate each design is not designed yet.
+  (matter assault rifle, LP assault rifle, Terminal Warrant), the LMG line (matter LMG, Mini-Gatling, Mandated Deluge)
+  and the matter fabricator that makes them. The weapons' numbers and costs are decided, and `lore/weapons.md` has them.
+  What is borrowed: every weapon uses vanilla sounds and vanilla's bullet picture, none has weapon tags or trade tags so
+  no raider or trader carries one, and all of them sit behind glittermatter adaptation, the only research there is. The
+  fabricator's cost is decided; its power draw is the machining table's. Deferred because the research that should gate
+  each design is not designed yet.
 
 - **Redraw the sniper rifles** — their textures are the generated drawings put through the flattening in
   `bin/cut-textures.py`, which removes detail and adds an outline but leaves the thin, realistic proportions. They look
@@ -68,6 +69,12 @@ Deferred work, with the reason it was deferred. Entries move out of here when th
   rifle's sounds and vanilla's bullet picture. No vanilla gun's projectile carries a flight sound, but the mortar shell
   does (`MortarRound_Ambient`, and `MortarRound_PreImpact` before it lands), so those can be tried before making an
   audio file. Deferred until the weapon's numbers have been played with.
+
+- **The matter LMG's and the Mini-Gatling's numbers are first settings** — both have defs on the starting points in
+  `lore/weapons.md`: the matter LMG with the vanilla LMG's accuracy at Good quality, the Mini-Gatling with the vanilla
+  LMG's accuracy unchanged and vanilla's minigun bullet. Neither has been weighed against its pattern's budget the way
+  the Mandated Deluge was, and none of the line's comparisons charge for reaching 30.9 where vanilla's LMG reaches 25.9.
+  Deferred until they have been tried in game.
 
 - **The knives are drawn level and vanilla's may not be** — the knife textures lie horizontally, point to the right, and
   the defs copy the vanilla knife's `equippedAngleOffset` of -65. If vanilla draws its mêlée weapons on the diagonal, as

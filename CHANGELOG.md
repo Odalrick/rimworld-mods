@@ -33,6 +33,8 @@ that is `0.x`.
   rifle and Terminal Warrant. The matter assault rifle is a Good assault rifle,
   the LP assault rifle hits harder and through more armour, and the Terminal
   Warrant fires single, placed shots.
+- **Glittermatter**: the LMG line — matter LMG, Mini-Gatling and Mandated
+  Deluge — built on the assault rifle's round and range.
 - **Glittermatter**: the matter fabricator — a one-tile bench that makes the
   six matter weapons from glittermatter and components in seconds.
 - **Glittermatter**: the matter reactor is a vat — it can be walked past,

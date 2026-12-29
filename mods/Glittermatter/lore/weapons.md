@@ -490,7 +490,7 @@ reaches less far, which is the profile of a full-calibre gun, not of a squad aut
 cartridge. It is also cheaper than the assault rifle, because it takes fewer components.
 
 The Matter LMG is the dedicated version: the assault rifle's round and the assault rifle's reach, fired in the LMG's
-six-round burst. The damage comes down to the assault rifle's, the range goes up to the assault rifle's, and the
+six-round burst. It is literally the same round, just fired from a different platform. The damage comes down to the assault rifle's, the range goes up to the assault rifle's, and the
 accuracy lands wherever it has to for the whole to spend the same budget as vanilla's LMG. Range costs budget — but with
 accuracy at long range as poor as the LMG's, not enough to eat the whole damage reduction, so the accuracy probably ends
 up a little above vanilla rather than below it.
@@ -505,7 +505,7 @@ line is defined without it and would simply be better alongside it.
 A compact multi-barrel weapon firing rifle ammunition. It is deliberately distinct from the Storm gun: the Storm
 produces an absurd instantaneous close-range burst; the Mini-Gatling provides sustained volume at useful rifle ranges.
 
-It leans into the burst. The damage per round drops again, below the Matter LMG's, and the burst gets longer and faster.
+It leans into the burst. The damage per round drops again, below the Matter LMG's, and the burst gets longer and faster. That breaks from the line's one round on purpose: a lighter bullet, to allow the higher volume.
 
 There is no spin-up penalty. Real rotary guns do not wind up before they fire; that is game fiction, and this weapon
 does not borrow it. Warmup is the time spent bringing the weapon to bear, here as everywhere else.
@@ -531,14 +531,25 @@ loses most of its edge, and careful shooter — usually counted among the weakes
 becomes a good one. How much of each depends on how the cycle is split between warmup and cooldown, which is a dial for
 balancing rather than a fixed property.
 
+The Deluge is back to the line's exact round, with the advanced control system behind it. Its budget is a Masterwork LMG
+plus a little, because vanilla's LMG is underpowered and probably not an LMG at all. The round at Masterwork is 13.75
+damage: the Deluge rounds it down to 13 for the platform's inherent inaccuracy, where the Terminal Warrant rounds it up
+to 14. Its accuracy stays at LMG levels, the Masterwork LMG's .54 / .65 / .47 / .35, and the fire rate makes up the
+budget: single shots on 0.25 seconds of warmup and 0.28 of cooldown, about 1.9 a second. On its chosen target it lands 7
+to 8% more than a Masterwork LMG at every distance. Against a Masterwork assault rifle it is about a fifth ahead at 12
+cells and a little behind at 25, with nearly one stray shot a second where the rifle wastes one in eight seconds.
+
+Considered and set aside: the earlier starting point of 10 damage at two shots a second, which landed less than a
+Masterwork LMG; 14 damage at 1.7 shots a second; accuracy a step past Masterwork with a slower rate; and the plain LMG's
+accuracy at 2.3 shots a second, a stronger weapon than the budget allows.
+
 The Terminal Warrant in line 9 carries the same system, and the two names share a theme for that reason. A warrant and a
 mandate are both authority handed down: the shooter delegates the decision to fire, and the weapon acts on it. The theme
 is authority, not law.
 
 ### Numbers
 
-Nothing below is settled except the vanilla rows, which are read from the 1.6.4871 defs, and the Terminal Warrant's,
-which line 9 explains. Every other figure is a starting point to play with, and the comparison script will move them.
+Nothing below is settled except the vanilla rows, which are read from the 1.6.4871 defs, and the Terminal Warrant's and the Mandated Deluge's, which their own sections explain. The Matter LMG's accuracy is the vanilla LMG's at Good quality and the Mini-Gatling's is the vanilla LMG's unchanged; both are first settings. Every other figure is a starting point to play with, and the comparison script will move them.
 They are recorded so the intent behind each weapon has numbers attached, not because the numbers are right.
 
 **Accuracy bands are fixed distances, not fractions of the weapon's range.** _Touch_ is 3 tiles, _short_ 12, _medium_ 25
@@ -556,9 +567,9 @@ penetration, so the game derives it from damage; the exact rule is for the scrip
 | Assault rifle    | 11     | 3 @ 10 ticks | 1.0        | 1.7          | 30.9  | .60 / .70 / .65 / .55                    | 0.99    | 10.9    |
 | LMG              | 12     | 6 @ 7 ticks  | 1.8        | 1.6          | 25.9  | .40 / .48 / .35 / .26                    | 1.51    | 18.1    |
 | Minigun          | 10     | 25 @ 5 ticks | 2.5        | 1.5          | 30.9  | .20 / .25 / .25 / .18                    | 4.17    | 41.7    |
-| Matter LMG       | 11     | 6 @ 7 ticks  | 1.8        | 1.6          | 30.9  | a little above vanilla's LMG             | 1.51    | 16.6    |
-| Mini-Gatling     | 10     | 10 @ 5 ticks | 1.8        | 1.6          | 30.9  | about .35 at medium                      | 2.41    | 24.1    |
-| Mandated Deluge  | 10     | single shot  | 0.25       | 0.25         | 30.9  | about .45 at medium                      | 2.00    | 20.0    |
+| Matter LMG       | 11     | 6 @ 7 ticks  | 1.8        | 1.6          | 30.9  | .44 / .53 / .39 / .29                    | 1.51    | 16.6    |
+| Mini-Gatling     | 10     | 10 @ 5 ticks | 1.8        | 1.6          | 30.9  | .40 / .48 / .35 / .26                    | 2.41    | 24.1    |
+| Mandated Deluge  | 13     | single shot  | 0.25       | 0.28         | 30.9  | .54 / .65 / .47 / .35                    | 1.88    | 24.4    |
 | Terminal Warrant | 14     | single shot  | 0.3        | 0.8          | 30.9  | .90 / 1.00 / .98 / .83                   | 0.91    | 12.7    |
 
 The top three rows are vanilla. Multiplying raw DPS by medium accuracy, vanilla's assault rifle beats vanilla's LMG at

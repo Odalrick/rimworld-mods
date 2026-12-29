@@ -62,9 +62,9 @@ Deferred work, with the reason it was deferred. Entries move out of here when th
   .NET SDK. Deferred with that; with code available the whole workflow may be redesigned instead of patched.
 
 - **Hide the matter stored in a vat** — the stored blocks draw on top of the reactor, as items do on a shelf. Drawing
-  the reactor on a layer above them hides the blocks and looks far worse, so that was reverted. Vanilla's bookcase is
-  no model: it is a class of its own, written for books, with no fill-level textures. At least one storage mod is known
-  to hide stored things, so it can be done in code. Deferred because it does not bother anyone yet.
+  the reactor on a layer above them hides the blocks and looks far worse, so that was reverted. Vanilla's bookcase is no
+  model: it is a class of its own, written for books, with no fill-level textures. At least one storage mod is known to
+  hide stored things, so it can be done in code. Deferred because it does not bother anyone yet.
 
 - **Reactor balance** — output rate, power draw and build cost are all first-pass. They want play testing rather than
   arithmetic.

@@ -84,8 +84,14 @@ xp() {
     run xp 'string(/Defs/ThingDef[@Name="Glittermatter_BaseGun"]/@ParentName)' "$WEAPONS/BaseMatterWeapons.xml"
     [ "$output" = "BaseWeapon" ]
 
-    run xp 'count(/Defs/ThingDef[defName])' "$WEAPONS/SniperLine.xml"
-    [ "$output" = "3" ]
-    run xp 'count(/Defs/ThingDef[defName][@ParentName!="Glittermatter_BaseGun"])' "$WEAPONS/SniperLine.xml"
-    [ "$output" = "0" ]
+    # A line is three patterns: Standard, Precision and Master.
+    local line_files=0
+    for file in "$WEAPONS"/*Line.xml; do
+        run xp 'count(/Defs/ThingDef[defName])' "$file"
+        [ "$output" = "3" ]
+        run xp 'count(/Defs/ThingDef[defName][@ParentName!="Glittermatter_BaseGun"])' "$file"
+        [ "$output" = "0" ]
+        line_files=$((line_files + 1))
+    done
+    [ "$line_files" -ge 2 ]
 }

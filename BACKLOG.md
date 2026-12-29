@@ -41,11 +41,12 @@ Deferred work, with the reason it was deferred. Entries move out of here when th
   them out of the mod folder, since that ships to the Workshop, and out of `Common/Textures/`, since the game loads
   whatever it finds there into memory as a texture.
 
-- **The sniper rifles are stand-ins** — the matter sniper rifle, the Beamrider and the Banshee have defs so their
-  textures can be judged in game, and nothing more. All three carry the vanilla sniper rifle's numbers, bullet and
-  sounds; the only difference is the Banshee's minimum range, itself a first guess. They have no recipe, cost, weapon
-  tags or trade tags, so the dev-mode spawner is the only source. Deferred because the pattern tiers' stats are not
-  designed yet and the Matter Fabricator that would make them does not exist.
+- **The weapons are stand-ins** — the sniper line (matter sniper rifle, Beamrider, Banshee) and the shotgun line (matter
+  shotgun, Thumper, Prayer) have defs so their textures can be judged in game, and nothing more. Each line carries its
+  vanilla counterpart's numbers, projectile and sounds, the sniper rifle's and the pump shotgun's, so the Thumper and the
+  Prayer fire shotgun blasts. The only difference within a line is the Banshee's minimum range, itself a first guess.
+  They have no recipe, cost, weapon tags or trade tags, so the dev-mode spawner is the only source. Deferred because the
+  pattern tiers' stats are not designed yet and the Matter Fabricator that would make them does not exist.
 
 - **Redraw the sniper rifles** — their textures are the generated drawings put through the flattening in
   `bin/cut-textures.py`, which removes detail and adds an outline but leaves the thin, realistic proportions. They look

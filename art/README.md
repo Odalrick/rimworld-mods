@@ -55,6 +55,15 @@ bin/cut-textures.py flattened 128 \
     art/Glittermatter/banshee.png "$weapons/Banshee.png"
 ```
 
+The shotgun line, likewise together. These are drawn chunky enough to need no flattening:
+
+```sh
+bin/cut-textures.py plain 128 \
+    art/Glittermatter/matter-shotgun.png "$weapons/MatterShotgun.png" \
+    art/Glittermatter/thumper.png "$weapons/Thumper.png" \
+    art/Glittermatter/prayer.png "$weapons/Prayer.png"
+```
+
 The glittermatter resource is the exception. `glittermatter-blocks.png` holds all three stack sizes in one image, and
 the script does not split a sheet: the three were cut apart by hand at the transparent gaps between them, placed on one
 shared canvas size and scaled to 128 pixels as `plain` would.

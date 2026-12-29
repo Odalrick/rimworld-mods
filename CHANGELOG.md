@@ -25,3 +25,5 @@ that is `0.x`.
 - **Glittermatter**: the sniper line — matter sniper rifle, Beamrider rifle and
   Banshee — as textures and stand-in defs on vanilla sniper rifle stats,
   obtainable only through dev mode.
+- **Glittermatter**: the shotgun line — matter shotgun, Thumper and Prayer —
+  the same way, on vanilla pump shotgun stats.

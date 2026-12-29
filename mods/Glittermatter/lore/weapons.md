@@ -142,15 +142,17 @@ is concentrated where it matters: the edge. Its performance budget leans into at
 Both are a vanilla knife of Good quality, with the numbers a stuff and a quality would have produced written out. The
 vanilla row is read from the 1.7.5041 defs; each attack is damage and cooldown in seconds.
 
-| Weapon       | Equivalent to       | Handle, blunt | Blade, cut  | Point, stab | Hit points | Glittermatter |
-| ------------ | ------------------- | ------------- | ----------- | ----------- | ---------- | ------------- |
-| Knife        | Normal, steel       | 9 / 2.0       | 12 / 1.5    | 13 / 2.0    | 100        |               |
-| Matter knife | Good steel knife    | 9.9 / 2.0     | 13.2 / 1.5  | 14.3 / 2.0  | 100        | 30            |
-| Plasedge     | Good plasteel knife | 8.91 / 1.6    | 14.52 / 1.2 | 15.73 / 1.6 | 280        | 30, and 6 plasteel            |
+| Weapon       | Equivalent to       | Handle, blunt | Blade, cut  | Point, stab | Hit points | Glittermatter      |
+| ------------ | ------------------- | ------------- | ----------- | ----------- | ---------- | ------------------ |
+| Knife        | Normal, steel       | 9 / 2.0       | 12 / 1.5    | 13 / 2.0    | 100        |                    |
+| Matter knife | Good steel knife    | 9.9 / 2.0     | 13.2 / 1.5  | 14.3 / 2.0  | 100        | 30                 |
+| Plasedge     | Good plasteel knife | 8.91 / 1.6    | 14.52 / 1.2 | 15.73 / 1.6 | 280        | 30, and 6 plasteel |
 
 Good multiplies mêlée damage by 1.1. Steel changes nothing. Plasteel multiplies sharp damage by 1.1, blunt damage by
 0.9, every cooldown by 0.8 and hit points by 2.8. The Plasedge is exactly the plasteel knife, and the matter knife
-exactly the steel one. The Plasedge costs the matter knife's glittermatter and 6 plasteel, not the doubled glittermatter of a Precision pattern. It is literally the same knife with only the edge in plasteel, so in concept slightly different from the other weapons: nothing is being sifted for rarer machines.
+exactly the steel one. The Plasedge costs the matter knife's glittermatter and 6 plasteel, not the doubled glittermatter
+of a Precision pattern. It is literally the same knife with only the edge in plasteel, so in concept slightly different
+from the other weapons: nothing is being sifted for rarer machines.
 
 There is no Master pattern: nobody knows yet what it would be.
 
@@ -432,7 +434,8 @@ dominating a specialised weapon inside its speciality.
 ### Matter assault rifle
 
 The boring answer is intentional: a cheap, deterministic assault rifle that is good at most ordinary firefights and
-exceptional at none of them. It is the vanilla assault rifle at Good quality and nothing else: accuracy .66 / .77 / .72 / .61 where vanilla's is .60 / .70 / .65 / .55, with the same bullet, burst, cycle and range.
+exceptional at none of them. It is the vanilla assault rifle at Good quality and nothing else: accuracy .66 / .77 / .72
+/ .61 where vanilla's is .60 / .70 / .65 / .55, with the same bullet, burst, cycle and range.
 
 ### LP assault rifle
 

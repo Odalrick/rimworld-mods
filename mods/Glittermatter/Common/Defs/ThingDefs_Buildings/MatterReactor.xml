@@ -17,9 +17,7 @@ The vat holds finished glittermatter as well as growing it, five stacks deep, an
     </graphicData>
     <size>(1,1)</size>
     <rotatable>false</rotatable>
-    <!-- Above the items it stores, so the vat is drawn over the blocks inside
-         it and they do not sit on its lid. Pawns still draw over the vat. -->
-    <altitudeLayer>ItemImportant</altitudeLayer>
+    <altitudeLayer>Building</altitudeLayer>
     <!-- A vat a metre across: easy enough to squeeze past. -->
     <passability>PassThroughOnly</passability>
     <pathCost>50</pathCost>

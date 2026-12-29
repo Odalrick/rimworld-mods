@@ -32,7 +32,7 @@ that is `0.x`.
 - **Glittermatter**: the assault rifle line — matter assault rifle, LP assault
   rifle and Terminal Warrant. The matter assault rifle is a Good assault rifle,
   the LP assault rifle hits harder and through more armour, and the Terminal
-  Warrant is a stand-in.
+  Warrant fires single, placed shots.
 - **Glittermatter**: the matter fabricator — a one-tile bench that makes the
   six matter weapons from glittermatter and components in seconds.
 - **Glittermatter**: the matter reactor is a vat — it can be walked past,

@@ -458,6 +458,18 @@ trigger and points, and the weapon decides when a shot is worth taking. Where th
 the Warrant spends it on precision — fewer shots, each of them placed. The assault rifle is the precision tool of the
 pair; the LMG is suppression.
 
+The shooter still aims. What the rifle takes over is the decision to pull the trigger when the shot is good, so it gives
+the shooter no bonus: a poor shot is still a poor shot. A rifle that fires only when the shot is good is simply a more
+accurate rifle.
+
+Its budget is a Masterwork assault rifle's, part of it spent on that. Each shot does 14 damage, the Masterwork bullet's
+13.75. It fires single shots on 0.3 seconds of warmup and 0.8 of cooldown, so three shots take 3.3 seconds where the
+assault rifle's burst of three takes 3.0, about 7% less raw output. In return its accuracy is .90 / 1.00 / .98 / .83, the
+assault rifle's at Legendary, where Masterwork is .81 / .95 / .88 / .74. Counting accuracy it is level with a Masterwork
+assault rifle at 12 cells and a little ahead at 25; the first shot also leaves 0.7 seconds sooner, and none is spent on a
+target that has already dropped. A bonus to the shooter's accuracy and a slower 1.3-second cycle were considered and set
+aside.
+
 ## Line 10 — LMG
 
 **Niche: sustained rifle-calibre fire.** The answer to "there are a lot of them": longer-ranged and more sustained than
@@ -525,7 +537,7 @@ is authority, not law.
 
 ### Numbers
 
-Nothing below is settled except the vanilla rows, which are read from the 1.6.4871 defs. Every other figure is a
+Nothing below is settled except the vanilla rows, which are read from the 1.6.4871 defs, and the Terminal Warrant's, which line 9 explains. Every other figure is a
 starting point to play with, and the comparison script will move them. They are recorded so the intent behind each
 weapon has numbers attached, not because the numbers are right.
 
@@ -547,7 +559,7 @@ penetration, so the game derives it from damage; the exact rule is for the scrip
 | Matter LMG       | 11     | 6 @ 7 ticks  | 1.8        | 1.6          | 30.9  | a little above vanilla's LMG             | 1.51    | 16.6    |
 | Mini-Gatling     | 10     | 10 @ 5 ticks | 1.8        | 1.6          | 30.9  | about .35 at medium                      | 2.41    | 24.1    |
 | Mandated Deluge  | 10     | single shot  | 0.25       | 0.25         | 30.9  | about .45 at medium                      | 2.00    | 20.0    |
-| Terminal Warrant | 11     | single shot  | 0.4        | 0.5          | 30.9  | about .75 at medium                      | 1.11    | 12.2    |
+| Terminal Warrant | 14     | single shot  | 0.3        | 0.8          | 30.9  | .90 / 1.00 / .98 / .83                   | 0.91    | 12.7    |
 
 The top three rows are vanilla. Multiplying raw DPS by medium accuracy, vanilla's assault rifle beats vanilla's LMG at
 25 tiles — 7.1 against 6.3.

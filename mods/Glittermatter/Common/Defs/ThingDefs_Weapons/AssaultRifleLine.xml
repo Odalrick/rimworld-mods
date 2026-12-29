@@ -6,8 +6,8 @@
        The matter assault rifle is the vanilla assault rifle at Good quality,
        which is its accuracy times 1.1 and nothing else, firing the vanilla
        bullet. The LP assault rifle is the same rifle firing a harder-hitting
-       round. The Terminal Warrant is a stand-in that copies the matter assault
-       rifle, so that its texture can be judged in game.
+       round. The Terminal Warrant has the budget of a Masterwork assault
+       rifle and spends part of it on placing single shots.
 
        The cost is the vanilla assault rifle's with its steel swapped for
        glittermatter for the Standard pattern, twice that glittermatter for
@@ -139,11 +139,17 @@
     <soundInteract>Interact_Rifle</soundInteract>
     <statBases>
       <Mass>3.5</Mass>
-      <AccuracyTouch>0.66</AccuracyTouch>
-      <AccuracyShort>0.77</AccuracyShort>
-      <AccuracyMedium>0.72</AccuracyMedium>
-      <AccuracyLong>0.61</AccuracyLong>
-      <RangedWeapon_Cooldown>1.7</RangedWeapon_Cooldown>
+      <!-- The vanilla assault rifle's accuracy times 1.5, Legendary, capped
+           at 1. A rifle that fires only when the shot is good is a more
+           accurate rifle; the shooter still aims, and gets no bonus. -->
+      <AccuracyTouch>0.90</AccuracyTouch>
+      <AccuracyShort>1.00</AccuracyShort>
+      <AccuracyMedium>0.98</AccuracyMedium>
+      <AccuracyLong>0.83</AccuracyLong>
+      <!-- Most of the cycle comes after the shot: 0.3 seconds of warmup and
+           0.8 of cooldown, so three shots take 3.3 seconds where the assault
+           rifle's burst of three takes 3.0. -->
+      <RangedWeapon_Cooldown>0.8</RangedWeapon_Cooldown>
     </statBases>
     <costList>
       <Glittermatter_Raw>180</Glittermatter_Raw>
@@ -153,11 +159,9 @@
       <li>
         <verbClass>Verb_Shoot</verbClass>
         <hasStandardCommand>true</hasStandardCommand>
-        <defaultProjectile>Bullet_AssaultRifle</defaultProjectile>
-        <warmupTime>1.0</warmupTime>
+        <defaultProjectile>Glittermatter_Bullet_TerminalWarrant</defaultProjectile>
+        <warmupTime>0.3</warmupTime>
         <range>30.9</range>
-        <burstShotCount>3</burstShotCount>
-        <ticksBetweenBurstShots>10</ticksBetweenBurstShots>
         <soundCast>Shot_AssaultRifle</soundCast>
         <soundCastTail>GunTail_Medium</soundCastTail>
         <muzzleFlashScale>9</muzzleFlashScale>

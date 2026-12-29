@@ -107,4 +107,21 @@
     </projectile>
   </ThingDef>
 
+  <!-- The assault rifle's bullet at Masterwork: 11 times 1.25 is 13.75,
+       written as 14. No armour penetration is set, so the game derives it
+       from the damage and it rises with it. The picture is vanilla's. -->
+  <ThingDef ParentName="BaseBullet">
+    <defName>Glittermatter_Bullet_TerminalWarrant</defName>
+    <label>terminal warrant bullet</label>
+    <graphicData>
+      <texPath>Things/Projectile/Bullet_Small</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+    <projectile>
+      <damageDef>Bullet</damageDef>
+      <damageAmountBase>14</damageAmountBase>
+      <speed>70</speed>
+    </projectile>
+  </ThingDef>
+
 </Defs>

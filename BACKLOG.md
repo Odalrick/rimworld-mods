@@ -42,8 +42,7 @@ Deferred work, with the reason it was deferred. Entries move out of here when th
   and out of `Common/Textures/`, since the game loads whatever it finds there into memory as a texture.
 
 - **The weapons and the fabricator are not gated or sold** — the sniper line (matter sniper rifle, Beamrider, Banshee),
-  the shotgun line (matter shotgun, Thumper, Prayer), the knife line (matter knife, Plasedge) and the matter fabricator
-  that makes them. The weapons' numbers and costs are decided, and `lore/weapons.md` has them. What is borrowed: every
+  the shotgun line (matter shotgun, Thumper, Prayer), the knife line (matter knife, Plasedge), the assault rifle line (matter assault rifle, LP assault rifle, Terminal Warrant) and the matter fabricator that makes them. The weapons' numbers and costs are decided, and `lore/weapons.md` has them. What is borrowed: every
   weapon uses vanilla sounds and vanilla's bullet picture, none has weapon tags or trade tags so no raider or trader
   carries one, and all of them sit behind glittermatter adaptation, the only research there is. The fabricator's cost is
   decided; its power draw is the machining table's. Deferred because the research that should gate each design is not
@@ -68,10 +67,6 @@ Deferred work, with the reason it was deferred. Entries move out of here when th
   rifle's sounds and vanilla's bullet picture. No vanilla gun's projectile carries a flight sound, but the mortar shell
   does (`MortarRound_Ambient`, and `MortarRound_PreImpact` before it lands), so those can be tried before making an
   audio file. Deferred until the weapon's numbers have been played with.
-
-- **The Terminal Warrant is a stand-in** — it copies the matter assault rifle's numbers and fires vanilla's bullet, so
-  that its texture can be judged in game. Deferred because its numbers are not decided; the starting points are in
-  `lore/weapons.md` beside the Mandated Deluge's.
 
 - **The knives are drawn level and vanilla's may not be** — the knife textures lie horizontally, point to the right, and
   the defs copy the vanilla knife's `equippedAngleOffset` of -65. If vanilla draws its mêlée weapons on the diagonal, as

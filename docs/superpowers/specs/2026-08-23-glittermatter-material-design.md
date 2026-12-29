@@ -227,16 +227,18 @@ library, not the ability to build a radio. This is also why owning a reactor doe
 Vanilla textures are packed inside Unity asset bundles, not shipped as loose PNGs, and they are Ludeon's copyright —
 this repo is public and MIT, so they must not be committed regardless.
 
-Placeholder art is therefore drawn by hand and committed under the same MIT licence as the rest of the repo:
+The art is therefore the repo's own, generated with image models and committed under the same MIT licence as the rest of
+the repo. The first version shipped placeholders that a script produced; they have been replaced.
 
-- `Common/Textures/Glittermatter/Things/Item/Resource/Glittermatter.png`
+- `Common/Textures/Glittermatter/Things/Item/Resource/Glittermatter/Glittermatter_a.png`, `_b` and `_c` — one block, a
+  larger block and a pile, which `Graphic_StackCount` chooses between by stack size. The `texPath` names the folder, as
+  vanilla steel's does.
 - `Common/Textures/Glittermatter/Things/Building/MatterReactor.png`
+
+The source images are in `art/Glittermatter/` at the repo root, outside the mod folder.
 
 The `Glittermatter/` segment is the namespace: `texPath` is resolved across every active mod, so an un-prefixed
 `Things/Building/MatterReactor` is decided by load order and warns about nothing.
-
-Both are rough and dark; better art is wanted before publication, and is recorded in `BACKLOG.md`. A fresh clone renders
-rather than erroring, which is what matters for now.
 
 ## Testing
 

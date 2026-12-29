@@ -7,8 +7,9 @@
        bullet with its sounds. The rifles differ only in name, texture and the
        Banshee's minimum range, so nothing about their balance is decided yet.
 
-       None has a recipe, a cost, weapon tags or trade tags: they reach the map
-       through the dev-mode spawner and no other way. -->
+       The cost is the vanilla sniper rifle's with its steel swapped for
+       glittermatter, the same for all three patterns. None has weapon tags or
+       trade tags, so raiders and traders do not carry them. -->
 
   <ThingDef ParentName="Glittermatter_BaseGun">
     <defName>Glittermatter_MatterSniperRifle</defName>
@@ -25,7 +26,6 @@
       <li>RangedHeavy</li>
     </weaponClasses>
     <statBases>
-      <MarketValue>530</MarketValue>
       <Mass>4</Mass>
       <AccuracyTouch>0.50</AccuracyTouch>
       <AccuracyShort>0.70</AccuracyShort>
@@ -33,6 +33,10 @@
       <AccuracyLong>0.90</AccuracyLong>
       <RangedWeapon_Cooldown>1.5</RangedWeapon_Cooldown>
     </statBases>
+    <costList>
+      <Glittermatter_Raw>60</Glittermatter_Raw>
+      <ComponentIndustrial>8</ComponentIndustrial>
+    </costList>
     <verbs>
       <li>
         <verbClass>Verb_Shoot</verbClass>
@@ -81,7 +85,6 @@
       <li>RangedHeavy</li>
     </weaponClasses>
     <statBases>
-      <MarketValue>530</MarketValue>
       <Mass>4</Mass>
       <AccuracyTouch>0.50</AccuracyTouch>
       <AccuracyShort>0.70</AccuracyShort>
@@ -89,6 +92,10 @@
       <AccuracyLong>0.90</AccuracyLong>
       <RangedWeapon_Cooldown>1.5</RangedWeapon_Cooldown>
     </statBases>
+    <costList>
+      <Glittermatter_Raw>60</Glittermatter_Raw>
+      <ComponentIndustrial>8</ComponentIndustrial>
+    </costList>
     <verbs>
       <li>
         <verbClass>Verb_Shoot</verbClass>
@@ -141,7 +148,6 @@ It started out as Probability Evaluating Neural Intelligence Subcritical Electro
       <li>RangedHeavy</li>
     </weaponClasses>
     <statBases>
-      <MarketValue>530</MarketValue>
       <Mass>4</Mass>
       <AccuracyTouch>0.50</AccuracyTouch>
       <AccuracyShort>0.70</AccuracyShort>
@@ -149,6 +155,10 @@ It started out as Probability Evaluating Neural Intelligence Subcritical Electro
       <AccuracyLong>0.90</AccuracyLong>
       <RangedWeapon_Cooldown>1.5</RangedWeapon_Cooldown>
     </statBases>
+    <costList>
+      <Glittermatter_Raw>60</Glittermatter_Raw>
+      <ComponentIndustrial>8</ComponentIndustrial>
+    </costList>
     <verbs>
       <li>
         <verbClass>Verb_Shoot</verbClass>

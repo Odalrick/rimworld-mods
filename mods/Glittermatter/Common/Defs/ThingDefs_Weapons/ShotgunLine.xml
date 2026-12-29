@@ -7,8 +7,9 @@
        blast with its sounds, the two launchers included. The weapons differ
        only in name and texture, so nothing about their balance is decided yet.
 
-       None has a recipe, a cost, weapon tags or trade tags: they reach the map
-       through the dev-mode spawner and no other way. -->
+       The cost is the vanilla pump shotgun's with its steel swapped for
+       glittermatter, the same for all three patterns. None has weapon tags or
+       trade tags, so raiders and traders do not carry them. -->
 
   <ThingDef ParentName="Glittermatter_BaseGun">
     <defName>Glittermatter_MatterShotgun</defName>
@@ -23,7 +24,6 @@
       <li>ShortShots</li>
     </weaponClasses>
     <statBases>
-      <MarketValue>325</MarketValue>
       <Mass>3.4</Mass>
       <AccuracyTouch>0.80</AccuracyTouch>
       <AccuracyShort>0.87</AccuracyShort>
@@ -31,6 +31,10 @@
       <AccuracyLong>0.64</AccuracyLong>
       <RangedWeapon_Cooldown>1.25</RangedWeapon_Cooldown>
     </statBases>
+    <costList>
+      <Glittermatter_Raw>60</Glittermatter_Raw>
+      <ComponentIndustrial>3</ComponentIndustrial>
+    </costList>
     <verbs>
       <li>
         <verbClass>Verb_Shoot</verbClass>
@@ -77,7 +81,6 @@
       <li>ShortShots</li>
     </weaponClasses>
     <statBases>
-      <MarketValue>325</MarketValue>
       <Mass>3.4</Mass>
       <AccuracyTouch>0.80</AccuracyTouch>
       <AccuracyShort>0.87</AccuracyShort>
@@ -85,6 +88,10 @@
       <AccuracyLong>0.64</AccuracyLong>
       <RangedWeapon_Cooldown>1.25</RangedWeapon_Cooldown>
     </statBases>
+    <costList>
+      <Glittermatter_Raw>60</Glittermatter_Raw>
+      <ComponentIndustrial>3</ComponentIndustrial>
+    </costList>
     <verbs>
       <li>
         <verbClass>Verb_Shoot</verbClass>
@@ -133,7 +140,6 @@ When a scyther is at near-mêlée range, all you have is a Prayer.</description>
       <li>ShortShots</li>
     </weaponClasses>
     <statBases>
-      <MarketValue>325</MarketValue>
       <Mass>3.4</Mass>
       <AccuracyTouch>0.80</AccuracyTouch>
       <AccuracyShort>0.87</AccuracyShort>
@@ -141,6 +147,10 @@ When a scyther is at near-mêlée range, all you have is a Prayer.</description>
       <AccuracyLong>0.64</AccuracyLong>
       <RangedWeapon_Cooldown>1.25</RangedWeapon_Cooldown>
     </statBases>
+    <costList>
+      <Glittermatter_Raw>60</Glittermatter_Raw>
+      <ComponentIndustrial>3</ComponentIndustrial>
+    </costList>
     <verbs>
       <li>
         <verbClass>Verb_Shoot</verbClass>

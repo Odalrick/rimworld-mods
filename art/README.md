@@ -45,6 +45,14 @@ bin/cut-textures.py plain 256 \
     mods/Glittermatter/Common/Textures/Glittermatter/Things/Building/MatterReactor.png
 ```
 
+The matter fabricator:
+
+```sh
+bin/cut-textures.py plain 256 \
+    art/Glittermatter/matter-fabricator.png \
+    mods/Glittermatter/Common/Textures/Glittermatter/Things/Building/MatterFabricator.png
+```
+
 The three sniper rifles, together so that they keep their relative lengths:
 
 ```sh

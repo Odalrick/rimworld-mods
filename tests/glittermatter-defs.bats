@@ -95,3 +95,31 @@ xp() {
     done
     [ "$line_files" -ge 2 ]
 }
+
+@test "matter weapons are made at a bench this mod defines" {
+    # A recipe user that names a def which does not exist is not an XML error;
+    # the weapons would simply be unmakeable, or the game would complain at load.
+    run xp 'count(/Defs/ThingDef[@Name="Glittermatter_BaseGun"]/recipeMaker/recipeUsers/li)' "$WEAPONS/BaseMatterWeapons.xml"
+    [ "$output" = "1" ]
+
+    local bench
+    bench=$(xp 'string(/Defs/ThingDef[@Name="Glittermatter_BaseGun"]/recipeMaker/recipeUsers/li)' "$WEAPONS/BaseMatterWeapons.xml")
+    [[ "$bench" == Glittermatter_* ]]
+
+    run xp "string(/Defs/ThingDef[defName=\"$bench\"]/thingClass)" "$DEFS/ThingDefs_Buildings/MatterFabricator.xml"
+    [ "$output" = "Building_WorkTable" ]
+}
+
+@test "matter weapons cost glittermatter and no steel" {
+    # The manufacturing rule: the vanilla counterpart's steel becomes
+    # glittermatter. A weapon without a cost list would be made from nothing.
+    local file checked=0
+    for file in "$WEAPONS"/*Line.xml; do
+        run xp 'count(/Defs/ThingDef[defName][not(costList/Glittermatter_Raw)])' "$file"
+        [ "$output" = "0" ]
+        run xp 'count(/Defs/ThingDef[defName]/costList/Steel)' "$file"
+        [ "$output" = "0" ]
+        checked=$((checked + 1))
+    done
+    [ "$checked" -ge 2 ]
+}

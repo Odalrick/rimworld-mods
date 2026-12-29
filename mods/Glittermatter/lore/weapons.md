@@ -490,10 +490,10 @@ reaches less far, which is the profile of a full-calibre gun, not of a squad aut
 cartridge. It is also cheaper than the assault rifle, because it takes fewer components.
 
 The Matter LMG is the dedicated version: the assault rifle's round and the assault rifle's reach, fired in the LMG's
-six-round burst. It is literally the same round, just fired from a different platform. The damage comes down to the assault rifle's, the range goes up to the assault rifle's, and the
-accuracy lands wherever it has to for the whole to spend the same budget as vanilla's LMG. Range costs budget — but with
-accuracy at long range as poor as the LMG's, not enough to eat the whole damage reduction, so the accuracy probably ends
-up a little above vanilla rather than below it.
+six-round burst. It is literally the same round, just fired from a different platform. The damage comes down to the
+assault rifle's, the range goes up to the assault rifle's, and the accuracy lands wherever it has to for the whole to
+spend the same budget as vanilla's LMG. Range costs budget — but with accuracy at long range as poor as the LMG's, not
+enough to eat the whole damage reduction, so the accuracy probably ends up a little above vanilla rather than below it.
 
 The LMG's real problem is not this mod's to solve. Vanilla's is weak because the game omits the reasons a machine gun is
 inconvenient, leaving its shooting as the only thing left to balance against; the fix is a separate mod, sketched in
@@ -505,7 +505,8 @@ line is defined without it and would simply be better alongside it.
 A compact multi-barrel weapon firing rifle ammunition. It is deliberately distinct from the Storm gun: the Storm
 produces an absurd instantaneous close-range burst; the Mini-Gatling provides sustained volume at useful rifle ranges.
 
-It leans into the burst. The damage per round drops again, below the Matter LMG's, and the burst gets longer and faster. That breaks from the line's one round on purpose: a lighter bullet, to allow the higher volume.
+It leans into the burst. The damage per round drops again, below the Matter LMG's, and the burst gets longer and faster.
+That breaks from the line's one round on purpose: a lighter bullet, to allow the higher volume.
 
 There is no spin-up penalty. Real rotary guns do not wind up before they fire; that is game fiction, and this weapon
 does not borrow it. Warmup is the time spent bringing the weapon to bear, here as everywhere else.
@@ -549,8 +550,11 @@ is authority, not law.
 
 ### Numbers
 
-Nothing below is settled except the vanilla rows, which are read from the 1.6.4871 defs, and the Terminal Warrant's and the Mandated Deluge's, which their own sections explain. The Matter LMG's accuracy is the vanilla LMG's at Good quality and the Mini-Gatling's is the vanilla LMG's unchanged; both are first settings. Every other figure is a starting point to play with, and the comparison script will move them.
-They are recorded so the intent behind each weapon has numbers attached, not because the numbers are right.
+Nothing below is settled except the vanilla rows, which are read from the 1.6.4871 defs, and the Terminal Warrant's and
+the Mandated Deluge's, which their own sections explain. The Matter LMG's accuracy is the vanilla LMG's at Good quality
+and the Mini-Gatling's is the vanilla LMG's unchanged; both are first settings. Every other figure is a starting point
+to play with, and the comparison script will move them. They are recorded so the intent behind each weapon has numbers
+attached, not because the numbers are right.
 
 **Accuracy bands are fixed distances, not fractions of the weapon's range.** _Touch_ is 3 tiles, _short_ 12, _medium_ 25
 and _long_ 40 — `Verse.ShootTuning` in the 1.6.4871 assembly. A weapon's accuracy is the hit chance contributed by the

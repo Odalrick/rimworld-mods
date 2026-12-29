@@ -47,8 +47,9 @@ Deferred work, with the reason it was deferred. Entries move out of here when th
   numbers, projectile and sounds, the sniper rifle's and the pump shotgun's, so the Thumper and the Prayer fire shotgun
   blasts. The only difference within a line is the Banshee's minimum range, itself a first guess. Every pattern costs
   what the Standard one should — the vanilla weapon's steel as glittermatter, its components unchanged — and takes ten
-  seconds to make. The fabricator's cost is decided; its power draw is the machining table's, and it sits behind glittermatter adaptation, the only research there is. Deferred because the pattern tiers' stats, the dearer materials for Precision
-  and Master, and the research that should gate each design are not designed yet.
+  seconds to make. The fabricator's cost is decided; its power draw is the machining table's, and it sits behind
+  glittermatter adaptation, the only research there is. Deferred because the pattern tiers' stats, the dearer materials
+  for Precision and Master, and the research that should gate each design are not designed yet.
 
 - **Redraw the sniper rifles** — their textures are the generated drawings put through the flattening in
   `bin/cut-textures.py`, which removes detail and adds an outline but leaves the thin, realistic proportions. They look

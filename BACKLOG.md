@@ -42,11 +42,12 @@ Deferred work, with the reason it was deferred. Entries move out of here when th
   and out of `Common/Textures/`, since the game loads whatever it finds there into memory as a texture.
 
 - **The weapons and the fabricator are not gated or sold** — the sniper line (matter sniper rifle, Beamrider, Banshee),
-  the shotgun line (matter shotgun, Thumper, Prayer), the knife line (matter knife, Plasedge), the assault rifle line (matter assault rifle, LP assault rifle, Terminal Warrant) and the matter fabricator that makes them. The weapons' numbers and costs are decided, and `lore/weapons.md` has them. What is borrowed: every
-  weapon uses vanilla sounds and vanilla's bullet picture, none has weapon tags or trade tags so no raider or trader
-  carries one, and all of them sit behind glittermatter adaptation, the only research there is. The fabricator's cost is
-  decided; its power draw is the machining table's. Deferred because the research that should gate each design is not
-  designed yet.
+  the shotgun line (matter shotgun, Thumper, Prayer), the knife line (matter knife, Plasedge), the assault rifle line
+  (matter assault rifle, LP assault rifle, Terminal Warrant) and the matter fabricator that makes them. The weapons'
+  numbers and costs are decided, and `lore/weapons.md` has them. What is borrowed: every weapon uses vanilla sounds and
+  vanilla's bullet picture, none has weapon tags or trade tags so no raider or trader carries one, and all of them sit
+  behind glittermatter adaptation, the only research there is. The fabricator's cost is decided; its power draw is the
+  machining table's. Deferred because the research that should gate each design is not designed yet.
 
 - **Redraw the sniper rifles** — their textures are the generated drawings put through the flattening in
   `bin/cut-textures.py`, which removes detail and adds an outline but leaves the thin, realistic proportions. They look

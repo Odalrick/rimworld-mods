@@ -464,11 +464,11 @@ accurate rifle.
 
 Its budget is a Masterwork assault rifle's, part of it spent on that. Each shot does 14 damage, the Masterwork bullet's
 13.75. It fires single shots on 0.3 seconds of warmup and 0.8 of cooldown, so three shots take 3.3 seconds where the
-assault rifle's burst of three takes 3.0, about 7% less raw output. In return its accuracy is .90 / 1.00 / .98 / .83, the
-assault rifle's at Legendary, where Masterwork is .81 / .95 / .88 / .74. Counting accuracy it is level with a Masterwork
-assault rifle at 12 cells and a little ahead at 25; the first shot also leaves 0.7 seconds sooner, and none is spent on a
-target that has already dropped. A bonus to the shooter's accuracy and a slower 1.3-second cycle were considered and set
-aside.
+assault rifle's burst of three takes 3.0, about 7% less raw output. In return its accuracy is .90 / 1.00 / .98 / .83,
+the assault rifle's at Legendary, where Masterwork is .81 / .95 / .88 / .74. Counting accuracy it is level with a
+Masterwork assault rifle at 12 cells and a little ahead at 25; the first shot also leaves 0.7 seconds sooner, and none
+is spent on a target that has already dropped. A bonus to the shooter's accuracy and a slower 1.3-second cycle were
+considered and set aside.
 
 ## Line 10 — LMG
 
@@ -537,9 +537,9 @@ is authority, not law.
 
 ### Numbers
 
-Nothing below is settled except the vanilla rows, which are read from the 1.6.4871 defs, and the Terminal Warrant's, which line 9 explains. Every other figure is a
-starting point to play with, and the comparison script will move them. They are recorded so the intent behind each
-weapon has numbers attached, not because the numbers are right.
+Nothing below is settled except the vanilla rows, which are read from the 1.6.4871 defs, and the Terminal Warrant's,
+which line 9 explains. Every other figure is a starting point to play with, and the comparison script will move them.
+They are recorded so the intent behind each weapon has numbers attached, not because the numbers are right.
 
 **Accuracy bands are fixed distances, not fractions of the weapon's range.** _Touch_ is 3 tiles, _short_ 12, _medium_ 25
 and _long_ 40 — `Verse.ShootTuning` in the 1.6.4871 assembly. A weapon's accuracy is the hit chance contributed by the

@@ -123,3 +123,20 @@ xp() {
     done
     [ "$checked" -ge 2 ]
 }
+
+@test "every work table has a work giver handing out its bills" {
+    # A bench nobody is assigned to still builds, takes bills and shows them.
+    # Colonists just never come: WorkGiver_DoBill only looks at the benches
+    # some WorkGiverDef lists under fixedBillGiverDefs.
+    local bench checked=0
+    while read -r bench; do
+        local givers=0 file
+        for file in "$DEFS"/WorkGiverDefs/*.xml; do
+            run xp "count(/Defs/WorkGiverDef[giverClass=\"WorkGiver_DoBill\"]/fixedBillGiverDefs/li[text()=\"$bench\"])" "$file"
+            givers=$((givers + output))
+        done
+        [ "$givers" = "1" ]
+        checked=$((checked + 1))
+    done < <(grep -rl '<thingClass>Building_WorkTable</thingClass>' "$DEFS" | xargs -r grep -ho '<defName>[^<]*' | sed 's/<defName>//')
+    [ "$checked" -ge 1 ]
+}

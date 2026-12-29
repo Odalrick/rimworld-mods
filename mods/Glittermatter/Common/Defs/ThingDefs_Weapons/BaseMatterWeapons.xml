@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <!-- Vanilla's BaseGun without its art comp and tab, and with none of the
+       quality or recipe that the vanilla bases above it add. A matter weapon
+       has fixed stats: no quality to roll, and nothing to engrave. -->
+  <ThingDef Name="Glittermatter_BaseGun" Abstract="True" ParentName="BaseWeapon">
+    <techLevel>Industrial</techLevel>
+    <!-- Glittermatter itself cannot be smelted, so neither can what is made of it. -->
+    <smeltable>false</smeltable>
+    <thingCategories>
+      <li>WeaponsRanged</li>
+    </thingCategories>
+    <weaponClasses>
+      <li>Ranged</li>
+    </weaponClasses>
+    <statBases>
+      <Flammability>0.5</Flammability>
+    </statBases>
+  </ThingDef>
+
+</Defs>

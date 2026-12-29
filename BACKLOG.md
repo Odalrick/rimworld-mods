@@ -41,5 +41,11 @@ Deferred work, with the reason it was deferred. Entries move out of here when th
   them out of the mod folder, since that ships to the Workshop, and out of `Common/Textures/`, since the game loads
   whatever it finds there into memory as a texture.
 
+- **The sniper rifles are stand-ins** — the matter sniper rifle, the Beamrider and the Banshee have defs so their
+  textures can be judged in game, and nothing more. All three carry the vanilla sniper rifle's numbers, bullet and
+  sounds; the only difference is the Banshee's minimum range, itself a first guess. They have no recipe, cost, weapon
+  tags or trade tags, so the dev-mode spawner is the only source. Deferred because the pattern tiers' stats are not
+  designed yet and the Matter Fabricator that would make them does not exist.
+
 - **Reactor balance** — output rate, power draw and build cost are all first-pass. They want play testing rather than
   arithmetic.

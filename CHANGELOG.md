@@ -22,3 +22,6 @@ that is `0.x`.
 - **Glittermatter**: techprint-gated *glittermatter adaptation* research,
   which unlocks building reactors but cannot produce the first one.
 - **Glittermatter**: matter reactors appear in exotic trader stock.
+- **Glittermatter**: the sniper line — matter sniper rifle, Beamrider rifle and
+  Banshee — as textures and stand-in defs on vanilla sniper rifle stats,
+  obtainable only through dev mode.

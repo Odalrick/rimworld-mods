@@ -8,6 +8,7 @@ setup() {
     DEFS="$REPO_ROOT/mods/Glittermatter/Common/Defs"
     ITEMS="$DEFS/ThingDefs_Items/Glittermatter.xml"
     BUILDINGS="$DEFS/ThingDefs_Buildings/MatterReactor.xml"
+    WEAPONS="$DEFS/ThingDefs_Weapons"
 }
 
 # Evaluate an XPath expression against a def file.
@@ -54,4 +55,37 @@ xp() {
     while read -r path; do
         [[ "$path" == Glittermatter/* ]]
     done < <(grep -rho '<texPath>[^<]*</texPath>' "$DEFS" | sed -e 's|</\?texPath>||g')
+}
+
+@test "every defName and parent Name is namespaced to the mod" {
+    # A defName must be unique within its def type across every loaded mod, and
+    # a Name used for XML inheritance is looked up across all of them as well.
+    local count
+    count=$(grep -rhoE '<defName>|[[:space:]]Name="' "$DEFS" | wc -l)
+    [ "$count" -ge 7 ]
+
+    local name
+    while read -r name; do
+        [[ "$name" == Glittermatter_* ]]
+    done < <(grep -rhoE '<defName>[^<]*|[[:space:]]Name="[^"]*' "$DEFS" | sed -E 's/^<defName>|^[[:space:]]Name="//')
+}
+
+@test "no matter weapon rolls a quality" {
+    # The pattern tiers are fixed stats in place of quality rolls. A weapon that
+    # picks up CompQuality still works; it just stops being deterministic.
+    local file
+    for file in "$WEAPONS"/*.xml; do
+        run xp 'count(//compClass[text()="CompQuality"])' "$file"
+        [ "$output" = "0" ]
+    done
+
+    # Every vanilla gun base above BaseGun adds CompQuality, so the weapons
+    # hang off the mod's own base, and that base hangs off BaseWeapon.
+    run xp 'string(/Defs/ThingDef[@Name="Glittermatter_BaseGun"]/@ParentName)' "$WEAPONS/BaseMatterWeapons.xml"
+    [ "$output" = "BaseWeapon" ]
+
+    run xp 'count(/Defs/ThingDef[defName])' "$WEAPONS/SniperLine.xml"
+    [ "$output" = "3" ]
+    run xp 'count(/Defs/ThingDef[defName][@ParentName!="Glittermatter_BaseGun"])' "$WEAPONS/SniperLine.xml"
+    [ "$output" = "0" ]
 }

@@ -86,5 +86,14 @@ Deferred work, with the reason it was deferred. Entries move out of here when th
   remembered, a matter knife lies differently on the ground and sits at the wrong angle in the hand. Deferred until one
   has been seen in game; the fix is a rotation in the cut or a different angle in the def.
 
+- **Load everything added since the Prayer in game** — the last log read was just after the Prayer's numbers. The knife
+  line, the assault rifle line, the LMG line and the HESH and net damage types have passed `make check` and `make test`
+  and have not been loaded. Still to see in play as well: that a blunt round does the damage expected against armour,
+  that the tangle interrupts its target, and that the Thumper staggers a centipede.
+
+- **Numbers that were proposed and not confirmed** — the LP assault rifle's 28% armour penetration and the net's half
+  damage against buildings were suggested during the design and went in without a ruling. Deferred until they have been
+  tried in play.
+
 - **Reactor balance** — output rate, power draw and build cost are all first-pass. They want play testing rather than
   arithmetic.

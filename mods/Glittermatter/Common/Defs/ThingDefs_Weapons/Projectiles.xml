@@ -39,8 +39,9 @@
     </projectile>
   </ThingDef>
 
-  <!-- A HESH round: one target, blunt damage, which is checked against blunt
-       armour where every vanilla gun is checked against sharp. Slow, at the
+  <!-- A HESH round: one target, the mod's ranged blunt damage, which is
+       checked against blunt armour where every vanilla gun is checked against
+       sharp. Slow, at the
        speed of vanilla's launchers. No armour penetration is set, so the game
        derives it from the damage. The picture is vanilla's. -->
   <ThingDef ParentName="BaseBullet">
@@ -51,7 +52,7 @@
       <graphicClass>Graphic_Single</graphicClass>
     </graphicData>
     <projectile>
-      <damageDef>Blunt</damageDef>
+      <damageDef>Glittermatter_HESH</damageDef>
       <damageAmountBase>25</damageAmountBase>
       <!-- A centipede's body size is 3.0, the pump shotgun's stopping power
            exactly. 3.2 staggers it for certain and nothing bigger: the next
@@ -62,8 +63,8 @@
   </ThingDef>
 
   <!-- An explosive net. The damage is the point: the net is how it is
-       delivered, as HESH is for the Thumper, so it is blunt and hits the one
-       target. The extra damage is the tangle, a quarter of a second of stun.
+       delivered, as HESH is for the Thumper, so it is blunt, in the mod's net
+       damage type, and hits the one target. The extra damage is the tangle, a quarter of a second of stun.
        No vanilla projectile def carries extraDamages; Odyssey's EMP rounds
        weapon trait adds one to bullets, which is the evidence it applies. -->
   <ThingDef ParentName="BaseBullet">
@@ -74,7 +75,7 @@
       <graphicClass>Graphic_Single</graphicClass>
     </graphicData>
     <projectile>
-      <damageDef>Blunt</damageDef>
+      <damageDef>Glittermatter_Net</damageDef>
       <damageAmountBase>30</damageAmountBase>
       <stoppingPower>3.2</stoppingPower>
       <speed>40</speed>

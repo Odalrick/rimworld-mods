@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <!-- What the Thumper's round deals: vanilla's blunt damage in everything,
+       including its bonus against buildings, but dealt at range. Vanilla's
+       Blunt is a mêlée type and is not flagged as ranged, which a round that
+       dealt it directly would inherit; Bullet carries both of these flags.
+       That shields stop a hit by the isRanged flag is remembered from the
+       game's code, not read from it. -->
+  <DamageDef ParentName="BluntBase">
+    <defName>Glittermatter_HESH</defName>
+    <label>HESH</label>
+    <deathMessage>{0} has been killed by a HESH round.</deathMessage>
+    <isRanged>true</isRanged>
+    <makesAnimalsFlee>true</makesAnimalsFlee>
+    <!-- Vanilla Blunt's own figure, stated so that it is a decision here. -->
+    <buildingDamageFactor>1.5</buildingDamageFactor>
+  </DamageDef>
+
+</Defs>

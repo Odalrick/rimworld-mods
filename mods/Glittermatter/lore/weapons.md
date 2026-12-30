@@ -389,6 +389,12 @@ does not miss. At 30 damage on the line's cycle that is 14 damage a second, abov
 once its accuracy is counted and below its raw 18.8. The price is the range, 12.9, the chain shotgun's, and three times
 the glittermatter.
 
+The two rounds deal two damage types of the mod's own, both vanilla's blunt damage in every other respect. HESH is blunt
+at range: a shield stops it as it stops a bullet, and it keeps blunt damage's bonus against buildings, half as much
+again, which is what HESH was made for. A net is blunt and not a ranged hit, so a shield does not stop it, and it does
+half damage to a building: a net does not usually deploy as expected against a wall. Every other matter weapon deals the
+same damage type as its vanilla counterpart.
+
 ## Line 8 — Chain shotgun
 
 **Niche: close-range volume.** Where the shotgun line solves one nearby problem decisively, this line solves the problem

@@ -221,3 +221,35 @@ xp() {
     done < <(xmllint --xpath '//extraDamages/li/def/text()' "$WEAPONS"/*.xml 2>/dev/null | grep '^Glittermatter_' | sort -u)
     [ "$checked" -ge 1 ]
 }
+
+@test "a projectile's damage type with the mod's prefix is a damage def this mod defines" {
+    local damage checked=0
+    while read -r damage; do
+        run bash -c "grep -rl '<defName>$damage</defName>' '$DEFS/DamageDefs' | wc -l"
+        [ "$output" = "1" ]
+        checked=$((checked + 1))
+    done < <(xmllint --xpath '//projectile/damageDef/text()' "$WEAPONS"/*.xml 2>/dev/null | grep '^Glittermatter_' | sort -u)
+    [ "$checked" -ge 2 ]
+}
+
+@test "HESH is ranged blunt damage, and a net is blunt damage that is not" {
+    # Vanilla's Blunt is a mêlée type and is not flagged as ranged; a round
+    # that deals it directly inherits that. Both types hang off vanilla's
+    # BluntBase so that they stay blunt in every other respect.
+    local file="$DEFS/DamageDefs"
+    run xp 'string(/Defs/DamageDef[defName="Glittermatter_HESH"]/@ParentName)' "$file/HESH.xml"
+    [ "$output" = "BluntBase" ]
+    run xp 'string(/Defs/DamageDef[defName="Glittermatter_HESH"]/isRanged)' "$file/HESH.xml"
+    [ "$output" = "true" ]
+
+    run xp 'string(/Defs/DamageDef[defName="Glittermatter_Net"]/@ParentName)' "$file/Net.xml"
+    [ "$output" = "BluntBase" ]
+    run xp 'count(/Defs/DamageDef[defName="Glittermatter_Net"]/isRanged)' "$file/Net.xml"
+    [ "$output" = "0" ]
+
+    # The Thumper deals the one and the Prayer the other.
+    run xp 'string(/Defs/ThingDef[defName="Glittermatter_Bullet_Thumper"]/projectile/damageDef)' "$WEAPONS/Projectiles.xml"
+    [ "$output" = "Glittermatter_HESH" ]
+    run xp 'string(/Defs/ThingDef[defName="Glittermatter_Bullet_Prayer"]/projectile/damageDef)' "$WEAPONS/Projectiles.xml"
+    [ "$output" = "Glittermatter_Net" ]
+}

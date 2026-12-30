@@ -76,6 +76,11 @@ Deferred work, with the reason it was deferred. Entries move out of here when th
   the Mandated Deluge was, and none of the line's comparisons charge for reaching 30.9 where vanilla's LMG reaches 25.9.
   Deferred until they have been tried in game.
 
+- **Check the Thumper and the Prayer against a shield belt** — the design is that a shield stops a HESH round and does
+  not stop a net. The defs express that with `isRanged` on the damage type, set for HESH and absent for the net, on the
+  memory that shields decide by that flag; it was not read from the game's code. Deferred until both have been fired at
+  a shielded pawn in game.
+
 - **The knives are drawn level and vanilla's may not be** — the knife textures lie horizontally, point to the right, and
   the defs copy the vanilla knife's `equippedAngleOffset` of -65. If vanilla draws its mêlée weapons on the diagonal, as
   remembered, a matter knife lies differently on the ground and sits at the wrong angle in the hand. Deferred until one

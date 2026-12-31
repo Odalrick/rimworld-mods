@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <!-- What the Prayer's explosive net deals: blunt damage that is not flagged
+       as ranged, so that a shield does not stop it, and that does less to a
+       building, where vanilla's Blunt does half as much again. A net does not
+       usually deploy as expected against a wall. -->
+  <DamageDef ParentName="BluntBase">
+    <defName>Glittermatter_Net</defName>
+    <label>explosive net</label>
+    <deathMessage>{0} has been killed by an explosive net.</deathMessage>
+    <makesAnimalsFlee>true</makesAnimalsFlee>
+    <buildingDamageFactor>0.5</buildingDamageFactor>
+  </DamageDef>
+
+  <!-- The Prayer's net wrapping its target. A stun of fixed length, fifteen
+       ticks, whatever amount it is dealt with; it harms nothing by itself. -->
+  <DamageDef ParentName="StunBase">
+    <defName>Glittermatter_Tangle</defName>
+    <label>tangle</label>
+    <workerClass>DamageWorker_Stun</workerClass>
+    <externalViolence>true</externalViolence>
+    <deathMessage>{0} has been tangled to death.</deathMessage>
+    <defaultDamage>1</defaultDamage>
+    <combatLogRules>Damage_Stun</combatLogRules>
+    <causeStun>true</causeStun>
+    <constantStunDurationTicks>15</constantStunDurationTicks>
+  </DamageDef>
+
+</Defs>

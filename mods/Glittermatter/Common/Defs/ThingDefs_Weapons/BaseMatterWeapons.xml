@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <!-- Vanilla's BaseGun without its art comp and tab, and with none of the
+       quality that the vanilla bases above it add. A matter weapon has fixed
+       stats: no quality to roll, and nothing to engrave. -->
+  <ThingDef Name="Glittermatter_BaseGun" Abstract="True" ParentName="BaseWeapon">
+    <techLevel>Industrial</techLevel>
+    <!-- Glittermatter itself cannot be smelted, so neither can what is made of it. -->
+    <smeltable>false</smeltable>
+    <thingCategories>
+      <li>WeaponsRanged</li>
+    </thingCategories>
+    <weaponClasses>
+      <li>Ranged</li>
+    </weaponClasses>
+    <statBases>
+      <Flammability>0.5</Flammability>
+      <!-- Ten seconds at the bench. Vanilla's sniper rifle is 45000. -->
+      <WorkToMake>600</WorkToMake>
+    </statBases>
+    <!-- No skill requirement and no unfinished thing: the bench does the work. -->
+    <recipeMaker>
+      <workSpeedStat>GeneralLaborSpeed</workSpeedStat>
+      <workSkill>Crafting</workSkill>
+      <effectWorking>Smith</effectWorking>
+      <soundWorking>Recipe_Machining</soundWorking>
+      <recipeUsers>
+        <li>Glittermatter_Fabricator</li>
+      </recipeUsers>
+    </recipeMaker>
+  </ThingDef>
+
+  <!-- Vanilla's BaseMeleeWeapon the same way: no art, no quality, and made at
+       the fabricator where vanilla's is made at a smithy. Vanilla's mêlée
+       weapons also take a stuff; a matter weapon is one fixed design. -->
+  <ThingDef Name="Glittermatter_BaseMeleeWeapon" Abstract="True" ParentName="BaseWeapon">
+    <techLevel>Industrial</techLevel>
+    <smeltable>false</smeltable>
+    <thingCategories>
+      <li>WeaponsMelee</li>
+    </thingCategories>
+    <weaponClasses>
+      <li>Melee</li>
+    </weaponClasses>
+    <statBases>
+      <Flammability>0.5</Flammability>
+      <WorkToMake>600</WorkToMake>
+    </statBases>
+    <recipeMaker>
+      <workSpeedStat>GeneralLaborSpeed</workSpeedStat>
+      <workSkill>Crafting</workSkill>
+      <effectWorking>Smith</effectWorking>
+      <soundWorking>Recipe_Machining</soundWorking>
+      <recipeUsers>
+        <li>Glittermatter_Fabricator</li>
+      </recipeUsers>
+    </recipeMaker>
+  </ThingDef>
+
+</Defs>

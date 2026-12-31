@@ -1,0 +1,206 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <!-- Line 10, the LMG niche: Standard, Precision and Master pattern.
+
+       The line is built on the assault rifle's round, where vanilla's LMG
+       fires a heavier, slower one over a shorter range. The matter LMG fires
+       literally that round, 11 damage, to the assault rifle's range of 30.9.
+       The Mini-Gatling breaks from it with a lighter bullet, to allow a higher
+       volume. The Mandated Deluge is back to the same round, with a fire
+       control system.
+
+       The Mandated Deluge's numbers are decided. The matter LMG's and the
+       Mini-Gatling's are first settings from the starting points in the lore,
+       there so that the weapons can be tried in game.
+
+       The cost is not the vanilla LMG's, which is cheaper than the assault
+       rifle's. It is the vanilla assault rifle's 60 steel and 7 components
+       plus a tenth, for a bigger, heavier, more complex weapon: 66
+       glittermatter and 8 components for the Standard pattern, with twice
+       that glittermatter for Precision and three times for Master. None has weapon tags or trade tags, so no raider
+       or trader carries one. -->
+
+  <ThingDef ParentName="Glittermatter_BaseGun">
+    <defName>Glittermatter_MatterLMG</defName>
+    <label>matter LMG</label>
+    <description>A light machine gun, matterformed, and a dedicated one: the assault rifle's round and the assault rifle's reach, fired in a six-round burst.</description>
+    <graphicData>
+      <texPath>Glittermatter/Things/Item/Equipment/WeaponRanged/MatterLMG</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+    <soundInteract>Interact_Rifle</soundInteract>
+    <weaponClasses>
+      <li>RangedHeavy</li>
+    </weaponClasses>
+    <statBases>
+      <Mass>8.5</Mass>
+      <!-- The vanilla LMG's accuracy at Good quality, times 1.1. -->
+      <AccuracyTouch>0.44</AccuracyTouch>
+      <AccuracyShort>0.53</AccuracyShort>
+      <AccuracyMedium>0.39</AccuracyMedium>
+      <AccuracyLong>0.29</AccuracyLong>
+      <RangedWeapon_Cooldown>1.6</RangedWeapon_Cooldown>
+    </statBases>
+    <costList>
+      <Glittermatter_Raw>66</Glittermatter_Raw>
+      <ComponentIndustrial>8</ComponentIndustrial>
+    </costList>
+    <verbs>
+      <li>
+        <verbClass>Verb_Shoot</verbClass>
+        <hasStandardCommand>true</hasStandardCommand>
+        <defaultProjectile>Bullet_AssaultRifle</defaultProjectile>
+        <warmupTime>1.8</warmupTime>
+        <range>30.9</range>
+        <burstShotCount>6</burstShotCount>
+        <ticksBetweenBurstShots>7</ticksBetweenBurstShots>
+        <soundCast>Shot_Minigun</soundCast>
+        <soundCastTail>GunTail_Medium</soundCastTail>
+        <muzzleFlashScale>9</muzzleFlashScale>
+      </li>
+    </verbs>
+    <tools>
+      <li>
+        <label>stock</label>
+        <capacities>
+          <li>Blunt</li>
+        </capacities>
+        <power>9</power>
+        <cooldownTime>2</cooldownTime>
+      </li>
+      <li>
+        <label>barrel</label>
+        <capacities>
+          <li>Blunt</li>
+          <li>Poke</li>
+        </capacities>
+        <power>9</power>
+        <cooldownTime>2</cooldownTime>
+      </li>
+    </tools>
+  </ThingDef>
+
+  <ThingDef ParentName="Glittermatter_BaseGun">
+    <defName>Glittermatter_MiniGatling</defName>
+    <label>mini-gatling</label>
+    <description>A compact multi-barrel weapon firing a light rifle bullet in a long, fast burst: sustained volume at useful rifle ranges. It does not spin up before it fires. Real rotary guns do not.</description>
+    <graphicData>
+      <texPath>Glittermatter/Things/Item/Equipment/WeaponRanged/MiniGatling</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+    <soundInteract>Interact_Rifle</soundInteract>
+    <weaponClasses>
+      <li>RangedHeavy</li>
+    </weaponClasses>
+    <statBases>
+      <Mass>8.5</Mass>
+      <!-- The vanilla LMG's accuracy, unchanged. -->
+      <AccuracyTouch>0.40</AccuracyTouch>
+      <AccuracyShort>0.48</AccuracyShort>
+      <AccuracyMedium>0.35</AccuracyMedium>
+      <AccuracyLong>0.26</AccuracyLong>
+      <RangedWeapon_Cooldown>1.6</RangedWeapon_Cooldown>
+    </statBases>
+    <costList>
+      <Glittermatter_Raw>132</Glittermatter_Raw>
+      <ComponentIndustrial>8</ComponentIndustrial>
+    </costList>
+    <verbs>
+      <li>
+        <verbClass>Verb_Shoot</verbClass>
+        <hasStandardCommand>true</hasStandardCommand>
+        <!-- Vanilla's minigun bullet: 10 damage, the lighter round. -->
+        <defaultProjectile>Bullet_Minigun</defaultProjectile>
+        <warmupTime>1.8</warmupTime>
+        <range>30.9</range>
+        <burstShotCount>10</burstShotCount>
+        <ticksBetweenBurstShots>5</ticksBetweenBurstShots>
+        <soundCast>Shot_Minigun</soundCast>
+        <soundCastTail>GunTail_Medium</soundCastTail>
+        <muzzleFlashScale>9</muzzleFlashScale>
+      </li>
+    </verbs>
+    <tools>
+      <li>
+        <label>stock</label>
+        <capacities>
+          <li>Blunt</li>
+        </capacities>
+        <power>9</power>
+        <cooldownTime>2</cooldownTime>
+      </li>
+      <li>
+        <label>barrel</label>
+        <capacities>
+          <li>Blunt</li>
+          <li>Poke</li>
+        </capacities>
+        <power>9</power>
+        <cooldownTime>2</cooldownTime>
+      </li>
+    </tools>
+  </ThingDef>
+
+  <ThingDef ParentName="Glittermatter_BaseGun">
+    <defName>Glittermatter_MandatedDeluge</defName>
+    <label>mandated deluge</label>
+    <description>A machine gun that replaces automatic fire with automatic shooting. The shooter holds the trigger in and points; the weapon closes the firing circuit when the barrel is on something worth hitting. How does an officer dig a hole? He says: "Sergeant, I need a hole here."</description>
+    <graphicData>
+      <texPath>Glittermatter/Things/Item/Equipment/WeaponRanged/MandatedDeluge</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+    <soundInteract>Interact_Rifle</soundInteract>
+    <weaponClasses>
+      <li>RangedHeavy</li>
+    </weaponClasses>
+    <statBases>
+      <Mass>8.5</Mass>
+      <!-- The vanilla LMG's accuracy at Masterwork, times 1.35, and no
+           better: the fire rate makes up the budget, not the accuracy. -->
+      <AccuracyTouch>0.54</AccuracyTouch>
+      <AccuracyShort>0.65</AccuracyShort>
+      <AccuracyMedium>0.47</AccuracyMedium>
+      <AccuracyLong>0.35</AccuracyLong>
+      <RangedWeapon_Cooldown>0.28</RangedWeapon_Cooldown>
+    </statBases>
+    <costList>
+      <Glittermatter_Raw>198</Glittermatter_Raw>
+      <ComponentIndustrial>8</ComponentIndustrial>
+    </costList>
+    <verbs>
+      <li>
+        <verbClass>Verb_Shoot</verbClass>
+        <hasStandardCommand>true</hasStandardCommand>
+        <defaultProjectile>Glittermatter_Bullet_MandatedDeluge</defaultProjectile>
+        <!-- Single shots, about 1.9 a second: a Masterwork LMG's output plus a
+             little. Most of the short cycle comes after the shot. -->
+        <warmupTime>0.25</warmupTime>
+        <range>30.9</range>
+        <soundCast>Shot_Minigun</soundCast>
+        <soundCastTail>GunTail_Medium</soundCastTail>
+        <muzzleFlashScale>9</muzzleFlashScale>
+      </li>
+    </verbs>
+    <tools>
+      <li>
+        <label>stock</label>
+        <capacities>
+          <li>Blunt</li>
+        </capacities>
+        <power>9</power>
+        <cooldownTime>2</cooldownTime>
+      </li>
+      <li>
+        <label>barrel</label>
+        <capacities>
+          <li>Blunt</li>
+          <li>Poke</li>
+        </capacities>
+        <power>9</power>
+        <cooldownTime>2</cooldownTime>
+      </li>
+    </tools>
+  </ThingDef>
+
+</Defs>

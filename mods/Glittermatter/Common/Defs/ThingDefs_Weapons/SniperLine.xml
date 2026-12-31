@@ -1,0 +1,219 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <!-- Line 12, the sniper niche: Standard, Precision and Master pattern.
+
+       The matter sniper rifle is the vanilla sniper rifle at Good quality,
+       which is its accuracy times 1.1 and nothing else. The Beamrider and the
+       Banshee say how where they differ from it. All three use the vanilla
+       sniper rifle's sounds.
+
+       The cost is the vanilla sniper rifle's with its steel swapped for
+       glittermatter for the Standard pattern, twice that glittermatter for
+       Precision and three times for Master. None has weapon tags or trade
+       tags, so raiders and traders do not carry them. -->
+
+  <ThingDef ParentName="Glittermatter_BaseGun">
+    <defName>Glittermatter_MatterSniperRifle</defName>
+    <label>matter sniper rifle</label>
+    <description>A sniper rifle, matterformed. Long range, high precision and a low rate of fire, exactly as the pattern specifies and exactly like the one before it. Nobody made this rifle; it was produced.</description>
+    <graphicData>
+      <texPath>Glittermatter/Things/Item/Equipment/WeaponRanged/MatterSniperRifle</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>1.2</drawSize>
+    </graphicData>
+    <soundInteract>Interact_Rifle</soundInteract>
+    <weaponClasses>
+      <li>LongShots</li>
+      <li>RangedHeavy</li>
+    </weaponClasses>
+    <statBases>
+      <Mass>4</Mass>
+      <AccuracyTouch>0.55</AccuracyTouch>
+      <AccuracyShort>0.77</AccuracyShort>
+      <AccuracyMedium>0.97</AccuracyMedium>
+      <AccuracyLong>0.99</AccuracyLong>
+      <RangedWeapon_Cooldown>1.5</RangedWeapon_Cooldown>
+    </statBases>
+    <costList>
+      <Glittermatter_Raw>60</Glittermatter_Raw>
+      <ComponentIndustrial>8</ComponentIndustrial>
+    </costList>
+    <verbs>
+      <li>
+        <verbClass>Verb_Shoot</verbClass>
+        <hasStandardCommand>true</hasStandardCommand>
+        <defaultProjectile>Bullet_SniperRifle</defaultProjectile>
+        <warmupTime>3.5</warmupTime>
+        <range>44.9</range>
+        <soundCast>Shot_SniperRifle</soundCast>
+        <soundCastTail>GunTail_Heavy</soundCastTail>
+        <muzzleFlashScale>9</muzzleFlashScale>
+      </li>
+    </verbs>
+    <tools>
+      <li>
+        <label>stock</label>
+        <capacities>
+          <li>Blunt</li>
+        </capacities>
+        <power>9</power>
+        <cooldownTime>2</cooldownTime>
+      </li>
+      <li>
+        <label>barrel</label>
+        <capacities>
+          <li>Blunt</li>
+          <li>Poke</li>
+        </capacities>
+        <power>9</power>
+        <cooldownTime>2</cooldownTime>
+      </li>
+    </tools>
+  </ThingDef>
+
+  <ThingDef ParentName="Glittermatter_BaseGun">
+    <defName>Glittermatter_BeamriderRifle</defName>
+    <label>beamrider rifle</label>
+    <description>A sniper rifle that fires a laser at its own projectile. Selective heating and ablation steer the round in flight while the rifle's electronics track both it and the target. The shooter still has to aim; the correction makes a difficult long shot substantially less difficult.</description>
+    <graphicData>
+      <texPath>Glittermatter/Things/Item/Equipment/WeaponRanged/Beamrider</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>1.2</drawSize>
+    </graphicData>
+    <soundInteract>Interact_Rifle</soundInteract>
+    <weaponClasses>
+      <li>LongShots</li>
+      <li>RangedHeavy</li>
+    </weaponClasses>
+    <statBases>
+      <Mass>4</Mass>
+      <!-- Excellent: the vanilla sniper rifle's accuracy times 1.2, which
+           reaches the cap at medium and long range. -->
+      <AccuracyTouch>0.60</AccuracyTouch>
+      <AccuracyShort>0.84</AccuracyShort>
+      <AccuracyMedium>1.00</AccuracyMedium>
+      <AccuracyLong>1.00</AccuracyLong>
+      <!-- Fire first, then aim: two of the sniper rifle's 3.5 seconds of
+           warmup are spent after the shot. The cycle is still five seconds. -->
+      <RangedWeapon_Cooldown>3.5</RangedWeapon_Cooldown>
+    </statBases>
+    <!-- The rifle steers the round, so it is the shooter it improves. The
+         weapon's own accuracy has nowhere left to go. -->
+    <equippedStatOffsets>
+      <ShootingAccuracyPawn>4</ShootingAccuracyPawn>
+    </equippedStatOffsets>
+    <costList>
+      <Glittermatter_Raw>120</Glittermatter_Raw>
+      <ComponentIndustrial>8</ComponentIndustrial>
+    </costList>
+    <verbs>
+      <li>
+        <verbClass>Verb_Shoot</verbClass>
+        <hasStandardCommand>true</hasStandardCommand>
+        <defaultProjectile>Bullet_SniperRifle</defaultProjectile>
+        <warmupTime>1.5</warmupTime>
+        <range>44.9</range>
+        <soundCast>Shot_SniperRifle</soundCast>
+        <soundCastTail>GunTail_Heavy</soundCastTail>
+        <muzzleFlashScale>9</muzzleFlashScale>
+      </li>
+    </verbs>
+    <tools>
+      <li>
+        <label>stock</label>
+        <capacities>
+          <li>Blunt</li>
+        </capacities>
+        <power>9</power>
+        <cooldownTime>2</cooldownTime>
+      </li>
+      <li>
+        <label>barrel</label>
+        <capacities>
+          <li>Blunt</li>
+          <li>Poke</li>
+        </capacities>
+        <power>9</power>
+        <cooldownTime>2</cooldownTime>
+      </li>
+    </tools>
+  </ThingDef>
+
+  <ThingDef ParentName="Glittermatter_BaseGun">
+    <defName>Glittermatter_Banshee</defName>
+    <label>banshee</label>
+    <description>An evolution of gyrojet technology. Every round is a small rocket carrying its own guidance package: the rifle points, and the round flies itself the rest of the way.
+
+It screams on the way in. The motor burns all the way to the target, and the sound arrives long before the round does. The round is also still accelerating when it leaves the barrel, so up close the Banshee is no help to anyone.
+
+It started out as Probability Evaluating Neural Intelligence Subcritical Electro Navigating Vehicle; but that was aborted as engineering limitations prohibited use of a technology beginning with "Y".</description>
+    <graphicData>
+      <texPath>Glittermatter/Things/Item/Equipment/WeaponRanged/Banshee</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>1.4</drawSize>
+    </graphicData>
+    <soundInteract>Interact_Rifle</soundInteract>
+    <weaponClasses>
+      <li>LongShots</li>
+      <li>RangedHeavy</li>
+    </weaponClasses>
+    <statBases>
+      <Mass>4</Mass>
+      <!-- Masterwork: the vanilla sniper rifle's accuracy times 1.35, capped
+           at 1. The touch figure is never used, being inside the minimum
+           range. -->
+      <AccuracyTouch>0.68</AccuracyTouch>
+      <AccuracyShort>0.95</AccuracyShort>
+      <AccuracyMedium>1.00</AccuracyMedium>
+      <AccuracyLong>1.00</AccuracyLong>
+      <RangedWeapon_Cooldown>1.5</RangedWeapon_Cooldown>
+    </statBases>
+    <!-- The round flies itself, so the shooter counts for less still than
+         with the Beamrider's +4. -->
+    <equippedStatOffsets>
+      <ShootingAccuracyPawn>6</ShootingAccuracyPawn>
+    </equippedStatOffsets>
+    <costList>
+      <Glittermatter_Raw>180</Glittermatter_Raw>
+      <ComponentIndustrial>8</ComponentIndustrial>
+    </costList>
+    <verbs>
+      <li>
+        <verbClass>Verb_Shoot</verbClass>
+        <hasStandardCommand>true</hasStandardCommand>
+        <defaultProjectile>Glittermatter_Bullet_Banshee</defaultProjectile>
+        <warmupTime>3.5</warmupTime>
+        <!-- Past the 12 cells of the short accuracy band: no use against
+             anything a shotgun can reach. -->
+        <minRange>12.9</minRange>
+        <!-- The sniper rifle's range on purpose. One more cell would match
+             the 45.9 of the longest turrets, and two would outrange them. -->
+        <range>44.9</range>
+        <soundCast>Shot_SniperRifle</soundCast>
+        <soundCastTail>GunTail_Heavy</soundCastTail>
+        <muzzleFlashScale>9</muzzleFlashScale>
+      </li>
+    </verbs>
+    <tools>
+      <li>
+        <label>stock</label>
+        <capacities>
+          <li>Blunt</li>
+        </capacities>
+        <power>9</power>
+        <cooldownTime>2</cooldownTime>
+      </li>
+      <li>
+        <label>barrel</label>
+        <capacities>
+          <li>Blunt</li>
+          <li>Poke</li>
+        </capacities>
+        <power>9</power>
+        <cooldownTime>2</cooldownTime>
+      </li>
+    </tools>
+  </ThingDef>
+
+</Defs>

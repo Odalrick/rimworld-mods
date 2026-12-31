@@ -1,0 +1,146 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <!-- The pump shotgun's blast with its armour penetration raised from 0.14 to
+       0.35, the charge rifle's figure. Penetration lives on the projectile, so
+       the matter shotgun needs one of its own. The picture is vanilla's big
+       bullet: one slug, where the pump shotgun throws pellets. -->
+  <ThingDef ParentName="BaseBullet">
+    <defName>Glittermatter_Bullet_MatterShotgun</defName>
+    <label>matter shotgun slug</label>
+    <graphicData>
+      <texPath>Things/Projectile/Bullet_Big</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+    <projectile>
+      <damageDef>Bullet</damageDef>
+      <damageAmountBase>18</damageAmountBase>
+      <stoppingPower>3</stoppingPower>
+      <armorPenetrationBase>0.35</armorPenetrationBase>
+      <speed>55</speed>
+    </projectile>
+  </ThingDef>
+
+  <!-- The sniper rifle's bullet at Masterwork: damage times 1.25. No armour
+       penetration is set, as none is on vanilla's bullet, so the game derives
+       it from the damage and it rises with it. The picture is vanilla's. -->
+  <ThingDef ParentName="BaseBullet">
+    <defName>Glittermatter_Bullet_Banshee</defName>
+    <label>banshee round</label>
+    <graphicData>
+      <texPath>Things/Projectile/Bullet_Big</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+    <projectile>
+      <damageDef>Bullet</damageDef>
+      <damageAmountBase>31</damageAmountBase>
+      <stoppingPower>1.5</stoppingPower>
+      <speed>100</speed>
+    </projectile>
+  </ThingDef>
+
+  <!-- A HESH round: one target, the mod's ranged blunt damage, which is
+       checked against blunt armour where every vanilla gun is checked against
+       sharp. Slow, at the
+       speed of vanilla's launchers. No armour penetration is set, so the game
+       derives it from the damage. The picture is vanilla's. -->
+  <ThingDef ParentName="BaseBullet">
+    <defName>Glittermatter_Bullet_Thumper</defName>
+    <label>thumper round</label>
+    <graphicData>
+      <texPath>Things/Projectile/Bullet_Big</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+    <projectile>
+      <damageDef>Glittermatter_HESH</damageDef>
+      <damageAmountBase>25</damageAmountBase>
+      <!-- A centipede's body size is 3.0, the pump shotgun's stopping power
+           exactly. 3.2 staggers it for certain and nothing bigger: the next
+           body size up is the tunneler's 3.5. -->
+      <stoppingPower>3.2</stoppingPower>
+      <speed>40</speed>
+    </projectile>
+  </ThingDef>
+
+  <!-- An explosive net. The damage is the point: the net is how it is
+       delivered, as HESH is for the Thumper, so it is blunt, in the mod's net
+       damage type, and hits the one target. The extra damage is the tangle, a quarter of a second of stun.
+       No vanilla projectile def carries extraDamages; Odyssey's EMP rounds
+       weapon trait adds one to bullets, which is the evidence it applies. -->
+  <ThingDef ParentName="BaseBullet">
+    <defName>Glittermatter_Bullet_Prayer</defName>
+    <label>explosive net</label>
+    <graphicData>
+      <texPath>Things/Projectile/Bullet_Big</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+    <projectile>
+      <damageDef>Glittermatter_Net</damageDef>
+      <damageAmountBase>30</damageAmountBase>
+      <stoppingPower>3.2</stoppingPower>
+      <speed>40</speed>
+      <extraDamages>
+        <li>
+          <def>Glittermatter_Tangle</def>
+          <amount>1</amount>
+        </li>
+      </extraDamages>
+    </projectile>
+  </ThingDef>
+
+  <!-- The same kind of bullet as the assault rifle's. The rifle meters its
+       liquid propellant to the target, and that is where the two extra points
+       of damage and the armour penetration come from: vanilla's bullet is 11
+       and sets no penetration, and the charge rifle's is 0.35. The picture is
+       vanilla's. -->
+  <ThingDef ParentName="BaseBullet">
+    <defName>Glittermatter_Bullet_LPAssaultRifle</defName>
+    <label>LP assault rifle bullet</label>
+    <graphicData>
+      <texPath>Things/Projectile/Bullet_Small</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+    <projectile>
+      <damageDef>Bullet</damageDef>
+      <damageAmountBase>13</damageAmountBase>
+      <armorPenetrationBase>0.28</armorPenetrationBase>
+      <speed>70</speed>
+    </projectile>
+  </ThingDef>
+
+  <!-- The assault rifle's bullet at Masterwork: 11 times 1.25 is 13.75,
+       written as 14. No armour penetration is set, so the game derives it
+       from the damage and it rises with it. The picture is vanilla's. -->
+  <ThingDef ParentName="BaseBullet">
+    <defName>Glittermatter_Bullet_TerminalWarrant</defName>
+    <label>terminal warrant bullet</label>
+    <graphicData>
+      <texPath>Things/Projectile/Bullet_Small</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+    <projectile>
+      <damageDef>Bullet</damageDef>
+      <damageAmountBase>14</damageAmountBase>
+      <speed>70</speed>
+    </projectile>
+  </ThingDef>
+
+  <!-- The assault rifle's round at Masterwork, 11 times 1.25, rounded down to
+       13 for the machine gun's inherent inaccuracy where the Terminal Warrant
+       rounds the same figure up to 14. No armour penetration is set, so the
+       game derives it from the damage. The picture is vanilla's. -->
+  <ThingDef ParentName="BaseBullet">
+    <defName>Glittermatter_Bullet_MandatedDeluge</defName>
+    <label>mandated deluge bullet</label>
+    <graphicData>
+      <texPath>Things/Projectile/Bullet_Small</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+    <projectile>
+      <damageDef>Bullet</damageDef>
+      <damageAmountBase>13</damageAmountBase>
+      <speed>70</speed>
+    </projectile>
+  </ThingDef>
+
+</Defs>

@@ -1,0 +1,116 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <ThingDef ParentName="BuildingBase">
+    <defName>Glittermatter_Reactor</defName>
+    <label>matter reactor</label>
+    <description>A seed of glittermatter, powered and directed. Its molecular machines grow a network of leaching tunnels through the rock below, dissolve whatever useful elements they find, and carry them back to be built into more of themselves.
+
+It is neither fast nor efficient. It simply never stops, and it never asks anyone to do the work.
+
+The vat holds finished glittermatter as well as growing it, five stacks deep, and nothing else. To a matter fabricator close by the vat is a hopper: the bench works faster for each one it is linked to, up to three.</description>
+    <thingClass>Building_Storage</thingClass>
+    <graphicData>
+      <texPath>Glittermatter/Things/Building/MatterReactor</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1,1)</drawSize>
+    </graphicData>
+    <size>(1,1)</size>
+    <rotatable>false</rotatable>
+    <altitudeLayer>Building</altitudeLayer>
+    <!-- A vat a metre across: easy enough to squeeze past. -->
+    <passability>PassThroughOnly</passability>
+    <pathCost>50</pathCost>
+    <fillPercent>0.5</fillPercent>
+    <surfaceType>Item</surfaceType>
+    <inspectorTabs>
+      <li>ITab_Storage</li>
+    </inspectorTabs>
+    <!-- Storage the way a shelf is, for the one thing the vat makes. The
+         spawner below still drops its output beside the reactor, so the vat
+         is filled by hauling, not by the reactor itself. -->
+    <building>
+      <preventDeteriorationOnTop>true</preventDeteriorationOnTop>
+      <ignoreStoredThingsBeauty>true</ignoreStoredThingsBeauty>
+      <maxItemsInCell>5</maxItemsInCell>
+      <blueprintClass>Blueprint_Storage</blueprintClass>
+      <storageGroupTag>Glittermatter_Reactor</storageGroupTag>
+      <fixedStorageSettings>
+        <filter>
+          <thingDefs>
+            <li>Glittermatter_Raw</li>
+          </thingDefs>
+        </filter>
+      </fixedStorageSettings>
+      <defaultStorageSettings>
+        <priority>Important</priority>
+        <filter>
+          <thingDefs>
+            <li>Glittermatter_Raw</li>
+          </thingDefs>
+        </filter>
+      </defaultStorageSettings>
+    </building>
+    <canOverlapZones>false</canOverlapZones>
+    <tickerType>Normal</tickerType>
+    <designationCategory>Production</designationCategory>
+    <terrainAffordanceNeeded>Medium</terrainAffordanceNeeded>
+    <researchPrerequisites>
+      <li>Glittermatter_Adaptation</li>
+    </researchPrerequisites>
+    <!-- Glittermatter in the cost list is the bootstrap rule: a reactor is the
+         only source of glittermatter, so the first one must be bought or
+         looted. Removing this makes the mod self-starting. -->
+    <costList>
+      <Steel>100</Steel>
+      <ComponentSpacer>1</ComponentSpacer>
+      <Glittermatter_Raw>150</Glittermatter_Raw>
+    </costList>
+    <statBases>
+      <MaxHitPoints>120</MaxHitPoints>
+      <WorkToBuild>3000</WorkToBuild>
+      <Flammability>0</Flammability>
+      <Beauty>-4</Beauty>
+      <Mass>20</Mass>
+    </statBases>
+    <thingCategories>
+      <li>BuildingsSpecial</li>
+    </thingCategories>
+    <minifiedDef>MinifiedThing</minifiedDef>
+    <tradeability>All</tradeability>
+    <comps>
+      <li Class="CompProperties_Power">
+        <compClass>CompPowerTrader</compClass>
+        <basePowerConsumption>500</basePowerConsumption>
+      </li>
+      <li Class="CompProperties_Breakdownable"/>
+      <li Class="CompProperties_Flickable"/>
+      <!-- The vat as a fabricator's hopper. The link only speeds the bench
+           up; nothing makes it a requirement, and the operator still carries
+           the material across. -->
+      <li Class="CompProperties_Facility">
+        <statOffsets>
+          <WorkTableWorkSpeedFactor>1.0</WorkTableWorkSpeedFactor>
+        </statOffsets>
+        <maxSimultaneous>3</maxSimultaneous>
+      </li>
+      <li Class="CompProperties_Spawner">
+        <thingToSpawn>Glittermatter_Raw</thingToSpawn>
+        <spawnCount>25</spawnCount>
+        <!-- 240000 ticks = 4 in-game days, so 6.25/day per tile at 500W.
+             Scale by building more; the reactor is 1x1 on purpose. -->
+        <spawnIntervalRange><min>240000</min><max>240000</max></spawnIntervalRange>
+        <requiresPower>true</requiresPower>
+        <writeTimeLeftToSpawn>true</writeTimeLeftToSpawn>
+        <!-- Pauses a reactor whose output nobody is hauling, so a sixteen-tile
+             farm cannot carpet its room. Drop this if the pause proves more
+             irritating than the pile. -->
+        <spawnMaxAdjacent>150</spawnMaxAdjacent>
+      </li>
+    </comps>
+    <placeWorkers>
+      <li>PlaceWorker_ShowFacilitiesConnections</li>
+    </placeWorkers>
+  </ThingDef>
+
+</Defs>
